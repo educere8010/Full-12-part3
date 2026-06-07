@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>풀수록 12강-part3 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=EB+Garamond:ital@0;1&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--navy2:#26375f;--gold:#c8a84b;--gold2:#e3c873;--paper:#fafaf7;--ink:#1f2733;--line:#e2e2d8;--green:#1f8a4c;--red:#d23b3b;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;}
+.layout{display:flex;min-height:100vh;}
+.sidebar{width:280px;background:var(--navy);color:#fff;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;padding:0 0 40px;}
+.brand{padding:28px 24px 22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brand .en{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:3px;color:var(--gold2);font-weight:900;}
+.brand .kr{font-size:15px;font-weight:700;margin-top:4px;color:#fff;}
+.brand .sub{font-size:11px;color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:1px;}
+.navlist{padding:16px 14px;}
+.navlist .nav-title{font-size:11px;color:var(--gold2);letter-spacing:2px;font-weight:700;margin:10px 10px 8px;}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:none;color:rgba(255,255,255,.82);font-family:inherit;font-size:13.5px;padding:11px 14px;border-radius:9px;cursor:pointer;margin-bottom:2px;transition:.15s;}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff;}
+.nav-btn.active{background:var(--gold);color:var(--navy);font-weight:700;}
+.nav-btn .num{font-family:'EB Garamond',serif;font-weight:700;margin-right:8px;}
+.main{margin-left:280px;flex:1;padding:0;}
+.passage{display:none;}
+.passage.show{display:block;}
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,var(--navy2),var(--navy));color:#fff;padding:60px 20px;}
+.cover .crest{font-family:'Playfair Display',serif;font-size:40px;letter-spacing:6px;color:var(--gold2);font-weight:900;}
+.cover .line{width:80px;height:3px;background:var(--gold);margin:22px auto;}
+.cover h1{font-size:46px;font-weight:900;margin:10px 0;}
+.cover h1 .hl{color:var(--gold2);}
+.cover .desc{font-size:16px;color:rgba(255,255,255,.7);margin-top:6px;}
+.cover .acad{margin-top:40px;font-size:20px;font-weight:700;color:#fff;}
+.cover .acad .en{font-family:'Playfair Display',serif;color:var(--gold2);letter-spacing:3px;display:block;font-size:16px;margin-bottom:4px;}
+.cover .info{margin-top:14px;font-size:13px;color:rgba(255,255,255,.55);}
+.cover .start{margin-top:38px;background:var(--gold);color:var(--navy);border:none;font-family:inherit;font-weight:700;font-size:15px;padding:14px 34px;border-radius:40px;cursor:pointer;}
+.ptop{background:#fff;border-bottom:1px solid var(--line);padding:26px 40px 0;position:sticky;top:0;z-index:5;}
+.ptop .tag{font-family:'EB Garamond',serif;font-size:15px;color:var(--gold);font-weight:700;letter-spacing:1px;}
+.ptop h2{font-size:25px;color:var(--navy);font-weight:900;margin:2px 0 18px;}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;}
+.tab-btn{background:none;border:none;border-bottom:3px solid transparent;font-family:inherit;font-size:14px;font-weight:500;color:#6b7280;padding:10px 16px;cursor:pointer;}
+.tab-btn:hover{color:var(--navy);}
+.tab-btn.active{color:var(--navy);font-weight:700;border-bottom-color:var(--gold);}
+.tab-panel{display:none;padding:34px 40px 80px;max-width:920px;}
+.tab-panel.show{display:block;}
+.full-box{border:1.5px solid var(--navy);border-radius:10px;background:#fff;padding:28px 30px;}
+.full-box p{font-family:'EB Garamond',serif;font-size:17px;line-height:2;color:#222;}
+.snum{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;background:var(--navy);color:#fff;border-radius:50%;font-family:'Noto Sans KR';font-size:11px;font-weight:700;margin-right:5px;vertical-align:middle;}
+.sent{margin-bottom:26px;}
+.eng-box{background:#fff;border:1px solid #CCCCCC;border-left:5px solid var(--navy2);border-radius:6px;padding:13px 16px;}
+.eng-box .ebadge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--navy);color:#fff;border-radius:50%;font-size:11px;font-weight:700;margin-right:8px;}
+.eng-box .etext{font-family:'EB Garamond',serif;font-size:16px;line-height:1.8;color:#1a1a1a;}
+.literal{background:#f5f6f2;border-radius:6px;padding:12px 15px;margin-top:9px;font-size:14px;}
+.literal .sl{color:#555;font-family:'EB Garamond',serif;font-style:italic;display:block;margin-bottom:6px;font-size:14px;}
+.literal .kr{color:var(--navy);font-weight:500;}
+.gram{margin-top:10px;padding-left:4px;}
+.gram .gi{font-size:13.5px;margin-bottom:5px;}
+.gram .name{color:#7F6000;background:#FFF2CC;font-weight:700;padding:1px 8px;border-radius:4px;}
+.gram .ex{color:#444;}
+.gram .pt{color:#9a6a00;}
+.vocab{display:flex;flex-direction:column;gap:9px;}
+.vrow{display:flex;align-items:flex-start;gap:12px;background:#E2EFDA;border-radius:8px;padding:11px 16px;}
+.vrow .w{font-family:'EB Garamond',serif;font-weight:700;font-size:16px;color:#1f4e2e;min-width:150px;}
+.vrow .pos{font-size:12px;color:#fff;background:#375623;border-radius:20px;padding:2px 9px;align-self:center;}
+.vrow .mean{color:#2d3a2d;font-size:14px;flex:1;}
+.vrow .deriv{font-size:12px;color:#5b6b54;}
+.trans{font-size:15.5px;line-height:2;color:#2a2a2a;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px;}
+.topic-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:20px 24px;margin-bottom:16px;}
+.topic-card .lab{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.topic-card .body{font-size:15.5px;margin-top:6px;color:var(--navy);font-weight:500;}
+.flow{display:flex;flex-direction:column;gap:0;}
+.flow .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px;position:relative;margin-bottom:10px;}
+.flow .step .s{font-size:12px;color:var(--gold);font-weight:700;}
+.flow .step .t{font-size:14.5px;margin-top:3px;}
+.mcq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;}
+.mcq .q{font-weight:700;color:var(--navy);font-size:15.5px;margin-bottom:14px;}
+.mcq .q .qt{font-size:12px;color:var(--gold);font-weight:700;display:block;margin-bottom:3px;letter-spacing:1px;}
+.opt{display:block;width:100%;text-align:left;background:#f7f7f3;border:1.5px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;color:#333;padding:11px 15px;margin-bottom:8px;cursor:pointer;transition:.12s;}
+.opt:hover{border-color:var(--navy2);}
+.opt.locked{cursor:default;}
+.opt.correct{background:#e6f6ec;border-color:var(--green);color:#155f33;font-weight:700;}
+.opt.wrong{background:#fbeaea;border-color:var(--red);color:#9c2a2a;font-weight:700;}
+.exp{display:none;background:#fff8e6;border:1px solid #f0d98a;border-radius:9px;padding:12px 16px;font-size:13.5px;color:#5a4a17;margin-top:6px;}
+.exp b{color:var(--navy);}
+.reset{background:none;border:1px solid var(--line);border-radius:20px;font-family:inherit;font-size:12.5px;color:#777;padding:6px 16px;margin-top:10px;cursor:pointer;}
+.reset:hover{border-color:var(--navy);color:var(--navy);}
+.essay{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:12px;padding:22px 24px;margin-bottom:18px;}
+.essay .q{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;}
+.essay .cond{font-size:13px;color:#777;margin-bottom:12px;}
+.essay textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;padding:12px 14px;resize:vertical;color:#222;}
+.essay textarea:focus{outline:none;border-color:var(--navy2);}
+.toggle{background:var(--navy);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;padding:9px 18px;margin-top:12px;cursor:pointer;}
+.toggle:hover{background:var(--navy2);}
+.model{display:none;background:#eef2f9;border:1px solid #c9d6ec;border-radius:9px;padding:14px 17px;font-size:14px;color:#22324f;margin-top:10px;line-height:1.8;}
+.model .ml{font-weight:700;color:var(--navy);}
+.sec-h{font-size:14px;color:var(--gold);font-weight:700;letter-spacing:1px;margin:0 0 16px;border-bottom:2px solid var(--line);padding-bottom:8px;}
+@media(max-width:760px){.sidebar{width:100%;height:auto;position:relative;}.main{margin-left:0;}.tab-panel,.ptop{padding-left:18px;padding-right:18px;}.vrow{flex-wrap:wrap;}.vrow .w{min-width:auto;}}
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="sidebar">
+  <div class="brand">
+    <div class="en">EDUCERE</div>
+    <div class="kr">에듀케레 영수학원</div>
+    <div class="sub">풀수록 12강 · PART 3</div>
+  </div>
+  <div class="navlist">
+    <div class="nav-title">CONTENTS</div>
+    <button class="nav-btn active" id="nav-0" onclick="showPassage(0)">표지</button>
+    <button class="nav-btn" id="nav-1" onclick="showPassage(1)"><span class="num">12-19</span>로봇과 자기 인식</button>
+    <button class="nav-btn" id="nav-2" onclick="showPassage(2)"><span class="num">12-20</span>생태계 관리와 예측</button>
+    <button class="nav-btn" id="nav-3" onclick="showPassage(3)"><span class="num">12-21</span>친사회적 행동의 두 경로</button>
+    <button class="nav-btn" id="nav-4" onclick="showPassage(4)"><span class="num">12-22</span>외적 조정과 내적 동기</button>
+    <button class="nav-btn" id="nav-5" onclick="showPassage(5)"><span class="num">12-23</span>측정 배출 기반 환경세</button>
+    <button class="nav-btn" id="nav-6" onclick="showPassage(6)"><span class="num">12-24</span>예술의 주제와 양식</button>
+    <button class="nav-btn" id="nav-7" onclick="showPassage(7)"><span class="num">12-25</span>객관성과 편향</button>
+    <button class="nav-btn" id="nav-8" onclick="showPassage(8)"><span class="num">12-26</span>고양이의 야간 시력</button>
+    <button class="nav-btn" id="nav-9" onclick="showPassage(9)"><span class="num">12-27</span>보험과 실시간 데이터</button>
+  </div>
+</div>
+<div class="main">
+
+<div class="passage show" id="passage-0">
+  <div class="cover">
+    <div class="crest">EDUCERE</div>
+    <div class="line"></div>
+    <h1>풀수록 <span class="hl">12강</span></h1>
+    <div class="desc">영어 독해 분석 — PART 3 (지문 12-19 ~ 12-27)</div>
+    <div class="acad"><span class="en">EDUCERE</span>에듀케레 영수학원</div>
+    <div class="info">경남 양산시 물금읍 · Tel 055-363-8010</div>
+    <button class="start" onclick="showPassage(1)">학습 시작하기 →</button>
+  </div>
+</div>
+
+<div class="passage" id="passage-1">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-19</div>
+  <h2>로봇과 자기·타자 구별 — 목표 지향 행동의 전제</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(1,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(1,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(1,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(1,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(1,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(1,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p1-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>People involved in the conception and engineering of robots designed to perceive and act know how fundamental is the ability to discriminate oneself from other entities in the environment.
+  <span class="snum">2</span>Without such an ability, no goal-oriented action would be possible.
+  <span class="snum">3</span>Imagine that you have to build a robot able to search for blocks scattered in a room in order to pile them.
+  <span class="snum">4</span>Even this simple task would require that your machine be able to discriminate between stimulation that originates from its own machinery and stimulation that originates from the blocks in the environment.
+  <span class="snum">5</span>Suppose that you equip your robot with an artificial eye and an artificial arm to detect, grab, and pile the blocks.
+  <span class="snum">6</span>To be successful, your machine will have to have some built-in system enabling it to discriminate between the detection of a block and the detection of its own arm.
+  <span class="snum">7</span>If not, the robot might endlessly chase itself rather than the blocks.
+  <span class="snum">8</span>Your robot would engage in circular, self-centered acts that would drive it away from the target or external goal.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p1-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">People involved in the conception and engineering of robots designed to perceive and act know how fundamental is the ability to discriminate oneself from other entities in the environment.</span></div>
+   <div class="literal"><span class="sl">People involved in the conception and engineering of robots designed to perceive and act / know how fundamental is the ability to discriminate oneself from other entities</span><span class="kr">지각하고 행동하도록 설계된 로봇의 구상과 공학에 관여하는 사람들은 / 자신을 다른 개체들과 구별하는 능력이 얼마나 근본적인지를 안다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">과거분사 후치수식</span> <span class="ex">▶ People involved ~ / robots designed to ~</span></div>
+    <div class="gi"><span class="name">의문사절(how + 형용사 + 도치)</span> <span class="ex">▶ how fundamental is the ability (= how fundamental the ability is)</span> <span class="pt">★ discriminate A from B</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Without such an ability, no goal-oriented action would be possible.</span></div>
+   <div class="literal"><span class="sl">Without such an ability, / no goal-oriented action would be possible</span><span class="kr">그러한 능력이 없다면 / 어떤 목표 지향적 행동도 가능하지 않을 것이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Without ~ (가정법 조건: ~없다면)</span> <span class="ex">▶ Without such an ability ~ would be</span></div>
+    <div class="gi"><span class="ex">▶ no + 명사 (전체 부정) / goal-oriented (목표 지향적)</span> <span class="pt">★ 가정법 귀결 would be</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">Imagine that you have to build a robot able to search for blocks scattered in a room in order to pile them.</span></div>
+   <div class="literal"><span class="sl">Imagine that you have to build a robot able to search for blocks scattered in a room / in order to pile them</span><span class="kr">방 안에 흩어진 블록들을 찾을 수 있는 로봇을 만들어야 한다고 상상해 보라 / 그것들을 쌓기 위해.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">형용사구 후치수식 / 과거분사</span> <span class="ex">▶ a robot able to ~ / blocks scattered ~</span></div>
+    <div class="gi"><span class="name">in order to V (목적)</span> <span class="ex">▶ in order to pile them</span> <span class="pt">★ 명령문 Imagine that ~</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">Even this simple task would require that your machine be able to discriminate between stimulation that originates from its own machinery and stimulation that originates from the blocks in the environment.</span></div>
+   <div class="literal"><span class="sl">Even this simple task would require that your machine be able to discriminate / between stimulation that originates from its own machinery and stimulation that originates from the blocks</span><span class="kr">이런 단순한 과제조차도 당신의 기계가 구별할 수 있을 것을 요구할 것이다 / 자신의 기계 장치에서 비롯되는 자극과 환경 속 블록에서 비롯되는 자극을.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">require that + 주어 + (should) 동사원형</span> <span class="ex">▶ require that your machine be able to ~ (가정법 현재)</span></div>
+    <div class="gi"><span class="name">discriminate between A and B / 주격 관계대명사 that</span> <span class="ex">▶ stimulation that originates from ~</span> <span class="pt">★ 요구 동사 → 동사원형</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Suppose that you equip your robot with an artificial eye and an artificial arm to detect, grab, and pile the blocks.</span></div>
+   <div class="literal"><span class="sl">Suppose that you equip your robot with an artificial eye and an artificial arm / to detect, grab, and pile the blocks</span><span class="kr">로봇에 인공 눈과 인공 팔을 장착한다고 가정해 보라 / 블록을 탐지하고, 붙잡고, 쌓기 위해.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">equip A with B</span> <span class="ex">▶ equip your robot with an eye and an arm</span></div>
+    <div class="gi"><span class="name">to부정사(목적) + 동사원형 병렬</span> <span class="ex">▶ to detect, grab, and pile</span> <span class="pt">★ 명령문 Suppose that ~</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">To be successful, your machine will have to have some built-in system enabling it to discriminate between the detection of a block and the detection of its own arm.</span></div>
+   <div class="literal"><span class="sl">To be successful, / your machine will have to have some built-in system enabling it to discriminate between the detection of a block and the detection of its own arm</span><span class="kr">성공하려면 / 당신의 기계는 블록의 탐지와 자기 팔의 탐지를 구별하게 해 주는 내장 시스템을 갖추어야 할 것이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">To be successful (목적의 to부정사)</span> <span class="ex">▶ To be successful, ~ will have to have ~</span></div>
+    <div class="gi"><span class="name">현재분사 수식 + enable A to V</span> <span class="ex">▶ system enabling it to discriminate ~</span> <span class="pt">★ between A and B</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">If not, the robot might endlessly chase itself rather than the blocks.</span></div>
+   <div class="literal"><span class="sl">If not, / the robot might endlessly chase itself rather than the blocks</span><span class="kr">그렇지 않으면 / 로봇은 블록이 아니라 끝없이 자기 자신을 쫓을지도 모른다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">If not (= if it is not successful, 생략)</span> <span class="ex">▶ If not, the robot might ~</span></div>
+    <div class="gi"><span class="name">재귀대명사 / A rather than B</span> <span class="ex">▶ chase itself rather than the blocks</span> <span class="pt">★ endlessly (끝없이)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">8</span><span class="etext">Your robot would engage in circular, self-centered acts that would drive it away from the target or external goal.</span></div>
+   <div class="literal"><span class="sl">Your robot would engage in circular, self-centered acts / that would drive it away from the target or external goal</span><span class="kr">당신의 로봇은 순환적이고 자기중심적인 행동에 빠질 것이다 / 목표나 외부 목적에서 그것을 멀어지게 하는.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">engage in / 주격 관계대명사 that</span> <span class="ex">▶ engage in acts that would drive ~</span></div>
+    <div class="gi"><span class="name">drive A away from B</span> <span class="ex">▶ drive it away from the target or goal</span> <span class="pt">★ self-centered (자기중심적인)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p1-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">be involved in</span><span class="pos">phr.</span><span class="mean">~에 관여하다</span><span class="deriv">involvement(n.)</span></div>
+   <div class="vrow"><span class="w">conception</span><span class="pos">n.</span><span class="mean">구상, 개념</span><span class="deriv">conceive(v.)</span></div>
+   <div class="vrow"><span class="w">perceive</span><span class="pos">v.</span><span class="mean">지각하다, 인식하다</span><span class="deriv">perception(n.)</span></div>
+   <div class="vrow"><span class="w">fundamental</span><span class="pos">adj.</span><span class="mean">근본적인</span><span class="deriv">fundamentally(adv.)</span></div>
+   <div class="vrow"><span class="w">discriminate A from B</span><span class="pos">phr.</span><span class="mean">A를 B와 구별하다</span><span class="deriv">discrimination(n.)</span></div>
+   <div class="vrow"><span class="w">entity</span><span class="pos">n.</span><span class="mean">개체, 실체</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">goal-oriented</span><span class="pos">adj.</span><span class="mean">목표 지향적인</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">scatter</span><span class="pos">v.</span><span class="mean">흩뜨리다, 흩어지다</span><span class="deriv">scattered(adj.)</span></div>
+   <div class="vrow"><span class="w">pile</span><span class="pos">v.</span><span class="mean">쌓다, 포개다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">require</span><span class="pos">v.</span><span class="mean">요구하다, 필요로 하다</span><span class="deriv">requirement(n.)</span></div>
+   <div class="vrow"><span class="w">stimulation</span><span class="pos">n.</span><span class="mean">자극</span><span class="deriv">stimulate(v.)</span></div>
+   <div class="vrow"><span class="w">originate from</span><span class="pos">phr.</span><span class="mean">~에서 비롯되다</span><span class="deriv">origin(n.)</span></div>
+   <div class="vrow"><span class="w">machinery</span><span class="pos">n.</span><span class="mean">기계 장치</span><span class="deriv">machine(n.)</span></div>
+   <div class="vrow"><span class="w">equip A with B</span><span class="pos">phr.</span><span class="mean">A에 B를 장착하다</span><span class="deriv">equipment(n.)</span></div>
+   <div class="vrow"><span class="w">artificial</span><span class="pos">adj.</span><span class="mean">인공의</span><span class="deriv">↔ natural</span></div>
+   <div class="vrow"><span class="w">detect</span><span class="pos">v.</span><span class="mean">탐지하다, 감지하다</span><span class="deriv">detection(n.)</span></div>
+   <div class="vrow"><span class="w">grab</span><span class="pos">v.</span><span class="mean">붙잡다, 움켜쥐다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">built-in</span><span class="pos">adj.</span><span class="mean">내장된</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">enable A to V</span><span class="pos">phr.</span><span class="mean">A가 ~할 수 있게 하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">endlessly</span><span class="pos">adv.</span><span class="mean">끝없이</span><span class="deriv">endless(adj.)</span></div>
+   <div class="vrow"><span class="w">chase</span><span class="pos">v.</span><span class="mean">쫓다, 추격하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">A rather than B</span><span class="pos">phr.</span><span class="mean">B가 아니라 A</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">engage in</span><span class="pos">phr.</span><span class="mean">~에 관여하다, ~에 빠지다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">self-centered</span><span class="pos">adj.</span><span class="mean">자기중심적인</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">external</span><span class="pos">adj.</span><span class="mean">외부의</span><span class="deriv">↔ internal</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p1-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">지각하고 행동하도록 설계된 로봇의 구상과 공학에 관여하는 사람들은, 자기 자신을 환경 속 다른 개체들과 구별하는 능력이 얼마나 근본적인지를 안다. 그러한 능력이 없다면 어떤 목표 지향적 행동도 가능하지 않을 것이다. 방 안에 흩어진 블록들을 쌓기 위해 그것들을 찾을 수 있는 로봇을 만들어야 한다고 상상해 보라. 이런 단순한 과제조차도 당신의 기계가 자신의 기계 장치에서 비롯되는 자극과 환경 속 블록에서 비롯되는 자극을 구별할 수 있을 것을 요구할 것이다. 블록을 탐지하고 붙잡고 쌓기 위해 로봇에 인공 눈과 인공 팔을 장착한다고 가정해 보라. 성공하려면, 당신의 기계는 블록의 탐지와 자기 팔의 탐지를 구별할 수 있게 해 주는 어떤 내장 시스템을 갖추어야 할 것이다. 그렇지 않으면 로봇은 블록이 아니라 끝없이 자기 자신을 쫓을지도 모른다. 당신의 로봇은 목표나 외부 목적에서 그것을 멀어지게 하는 순환적이고 자기중심적인 행동에 빠지게 될 것이다.</div>
+ </div>
+
+ <div class="tab-panel" id="p1-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">목표 지향적 행동의 전제가 되는 자기·타자 구별 능력의 근본성</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">로봇이 목표 지향적으로 행동하려면 자신과 외부 대상을 구별하는 능력이 반드시 필요하다. 블록 쌓기 같은 단순 과제조차 자기 팔의 자극과 외부 블록의 자극을 구별하는 내장 시스템을 요구하며, 그렇지 못하면 로봇은 목표 대신 자기 자신을 쫓는 순환적 행동에 빠진다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">주장</div><div class="t">자기·타자 구별은 목표 지향 행동의 근본 전제이다.</div></div>
+   <div class="step"><div class="s">부연</div><div class="t">그 능력이 없으면 목표 지향적 행동은 불가능하다.</div></div>
+   <div class="step"><div class="s">예시</div><div class="t">블록 쌓기 로봇 — 자기 자극과 외부 자극을 구별해야 함.</div></div>
+   <div class="step"><div class="s">결과</div><div class="t">구별 실패 시 자기 자신을 쫓는 순환적·자기중심적 행동에 빠짐.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p1-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p1q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">① 로봇 공학의 최신 기술 동향</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">② 인공 눈과 인공 팔의 작동 원리</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q1',1)">③ 목표 지향 행동의 전제가 되는 자기·타자 구별 능력의 근본성</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">④ 단순 과제를 자동화하는 효율적 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">⑤ 로봇이 인간을 대체할 수 있는 영역</button>
+   <div class="exp" id="p1q1-e"><b>정답 ③</b> — 로봇이 목표를 향해 행동하려면 자신과 외부 대상을 구별하는 능력이 근본적으로 필요하다는 것이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p1q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p1q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>If not, the robot might endlessly ______ itself rather than the blocks.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">① ignore</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q2',1)">② chase</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">③ build</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">④ protect</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">⑤ count</button>
+   <div class="exp" id="p1q2-e"><b>정답 ②</b> — 자기·외부 자극 구별에 실패하면 블록이 아니라 자기 자신을 끝없이 '쫓는다(chase)'는 흐름이다.</div>
+   <button class="reset" onclick="resetQuiz('p1q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p1q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Even this simple task would require that your machine ①is able to ②discriminate between stimulation ③that ④originates from its own machinery ⑤and the blocks.</div>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q3',1)">① is</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">② discriminate</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">③ that</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">④ originates</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">⑤ and</button>
+   <div class="exp" id="p1q3-e"><b>정답 ①</b> — require that 다음에는 「(should) 동사원형」이 오므로 is가 아니라 be가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p1q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p1q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">① 자기·타자 구별 능력은 목표 지향 행동에 근본적이다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">② 그러한 능력이 없으면 목표 지향 행동이 불가능하다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q4',1)">③ 블록 쌓기 같은 단순 과제는 자극 구별 능력을 전혀 요구하지 않는다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">④ 로봇은 블록의 탐지와 자기 팔의 탐지를 구별해야 한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">⑤ 구별에 실패하면 로봇은 목표에서 멀어지는 순환 행동에 빠진다</button>
+   <div class="exp" id="p1q4-e"><b>정답 ③</b> — 본문은 이런 단순한 과제'조차도(Even)' 자극을 구별하는 능력을 요구한다고 말한다.</div>
+   <button class="reset" onclick="resetQuiz('p1q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>For goal-oriented action, a robot must be able to (1)__________ itself from other entities; otherwise it will (2)__________ itself rather than the blocks.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p1e1')">모범답안 보기</button>
+   <div class="model" id="p1e1"><span class="ml">모범답안:</span> (1) discriminate &nbsp; (2) chase</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 자기·타자 구별에 실패한 로봇이 어떤 행동에 빠지게 되는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p1e2')">모범답안 보기</button>
+   <div class="model" id="p1e2"><span class="ml">모범답안:</span> The robot would engage in circular, self-centered acts that would drive it away from the target or external goal.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-2">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-20</div>
+  <h2>생태계 관리와 예측 — 전례 없고 예측 불가능한 미래</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(2,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(2,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(2,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(2,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(2,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(2,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p2-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>To decide whether and how to intervene in ecosystems, protected area managers normally need a reasonably clear idea of what future ecosystems would be like if they did not intervene.
+  <span class="snum">2</span>Management practices usually involve defining a more desirable future condition and implementing management actions designed to push or guide ecosystems toward that condition.
+  <span class="snum">3</span>Managers need confidence in the likely outcomes of their interventions.
+  <span class="snum">4</span>This traditional and inherently logical approach requires a high degree of predictive ability, and predictions must be developed at appropriate spatial and temporal scales, often localized and near-term.
+  <span class="snum">5</span>Unfortunately, at the scales, accuracy, and precision most useful to protected area management, the future not only promises to be unprecedented, but it also promises to be unpredictable.
+  <span class="snum">6</span>To illustrate this, consider the uncertainties involved in predicting climatic changes, how ecosystems are likely to respond to climatic changes, and the likely efficacy of actions that might be taken to counter adverse effects of climatic changes.
+  <span class="snum">7</span>Comparable uncertainties surround the nature and magnitude of future changes in other ecosystem stressors.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p2-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">To decide whether and how to intervene in ecosystems, protected area managers normally need a reasonably clear idea of what future ecosystems would be like if they did not intervene.</span></div>
+   <div class="literal"><span class="sl">To decide whether and how to intervene in ecosystems, / protected area managers normally need a reasonably clear idea of what future ecosystems would be like / if they did not intervene</span><span class="kr">생태계에 개입할지 여부와 방법을 결정하기 위해 / 보호구역 관리자들은 대개 미래 생태계가 어떠할지에 대한 상당히 명확한 생각이 필요하다 / 만약 개입하지 않는다면.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">to부정사(목적) / whether and how to V</span> <span class="ex">▶ To decide whether and how to intervene ~</span></div>
+    <div class="gi"><span class="name">의문사절 + 가정법 과거</span> <span class="ex">▶ what ~ would be like if they did not intervene</span> <span class="pt">★ a clear idea of + 명사절</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Management practices usually involve defining a more desirable future condition and implementing management actions designed to push or guide ecosystems toward that condition.</span></div>
+   <div class="literal"><span class="sl">Management practices usually involve defining a more desirable future condition / and implementing management actions designed to push or guide ecosystems toward that condition</span><span class="kr">관리 관행은 대개 더 바람직한 미래 상태를 정의하는 것을 포함한다 / 그리고 생태계를 그 상태로 밀거나 이끌도록 설계된 관리 행위를 실행하는 것을.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">involve + 동명사 병렬</span> <span class="ex">▶ involve defining ~ and implementing ~</span></div>
+    <div class="gi"><span class="name">과거분사 수식 / push or guide A toward B</span> <span class="ex">▶ actions designed to push or guide ~</span> <span class="pt">★ 비교급 more desirable</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">Managers need confidence in the likely outcomes of their interventions.</span></div>
+   <div class="literal"><span class="sl">Managers need confidence / in the likely outcomes of their interventions</span><span class="kr">관리자들은 확신이 필요하다 / 자신의 개입이 가져올 가능성 있는 결과에 대해.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">need confidence in</span> <span class="ex">▶ need confidence in the outcomes ~</span></div>
+    <div class="gi"><span class="ex">▶ likely (가능성 있는) / outcome of (~의 결과)</span> <span class="pt">★ intervention (개입)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">This traditional and inherently logical approach requires a high degree of predictive ability, and predictions must be developed at appropriate spatial and temporal scales, often localized and near-term.</span></div>
+   <div class="literal"><span class="sl">This traditional and inherently logical approach requires a high degree of predictive ability, / and predictions must be developed at appropriate spatial and temporal scales, often localized and near-term</span><span class="kr">이 전통적이고 본질적으로 논리적인 접근법은 높은 수준의 예측 능력을 요구한다 / 그리고 예측은 적절한 공간적·시간적 규모, 흔히 국지적이고 단기적인 규모에서 개발되어야 한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">a high degree of / 수동태</span> <span class="ex">▶ requires a high degree of ~ / must be developed</span></div>
+    <div class="gi"><span class="name">형용사 후치 수식</span> <span class="ex">▶ scales, often localized and near-term</span> <span class="pt">★ inherently (본질적으로)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Unfortunately, at the scales, accuracy, and precision most useful to protected area management, the future not only promises to be unprecedented, but it also promises to be unpredictable.</span></div>
+   <div class="literal"><span class="sl">at the scales, accuracy, and precision most useful to protected area management, / the future not only promises to be unprecedented, but it also promises to be unpredictable</span><span class="kr">보호구역 관리에 가장 유용한 규모·정확도·정밀도에서 / 미래는 전례 없을 뿐 아니라 예측 불가능할 것으로도 보인다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">not only A but (also) B</span> <span class="ex">▶ not only ~ unprecedented, but ~ unpredictable</span></div>
+    <div class="gi"><span class="name">promise to V / 최상급 형용사 후치</span> <span class="ex">▶ precision most useful to ~</span> <span class="pt">★ promise = ~할 것으로 예상되다</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">To illustrate this, consider the uncertainties involved in predicting climatic changes, how ecosystems are likely to respond to climatic changes, and the likely efficacy of actions that might be taken to counter adverse effects of climatic changes.</span></div>
+   <div class="literal"><span class="sl">To illustrate this, consider the uncertainties involved in predicting climatic changes, / how ecosystems are likely to respond to climatic changes, / and the likely efficacy of actions that might be taken to counter adverse effects</span><span class="kr">이를 예시하려면, 기후 변화 예측에 수반되는 불확실성을 생각해 보라 / 생태계가 기후 변화에 어떻게 반응할 가능성이 있는지 / 그리고 부정적 영향에 대응해 취해질 수 있는 행위들의 가능성 있는 효능을.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">명령문 consider / 목적어 병렬</span> <span class="ex">▶ consider the uncertainties ~, how ~, and the efficacy ~</span></div>
+    <div class="gi"><span class="name">be likely to V / 관계대명사 that</span> <span class="ex">▶ how ~ are likely to respond / actions that might be taken</span> <span class="pt">★ counter adverse effects (부정적 영향에 대응)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">Comparable uncertainties surround the nature and magnitude of future changes in other ecosystem stressors.</span></div>
+   <div class="literal"><span class="sl">Comparable uncertainties surround / the nature and magnitude of future changes in other ecosystem stressors</span><span class="kr">비슷한 불확실성이 둘러싸고 있다 / 다른 생태계 스트레스 요인의 미래 변화의 성격과 규모를.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">surround (타동사: ~을 둘러싸다)</span> <span class="ex">▶ uncertainties surround the nature and magnitude ~</span></div>
+    <div class="gi"><span class="ex">▶ comparable (비슷한) / magnitude (규모)</span> <span class="pt">★ stressor (스트레스 요인)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p2-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">intervene in</span><span class="pos">phr.</span><span class="mean">~에 개입하다</span><span class="deriv">intervention(n.)</span></div>
+   <div class="vrow"><span class="w">ecosystem</span><span class="pos">n.</span><span class="mean">생태계</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">protected area</span><span class="pos">phr.</span><span class="mean">보호구역</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">reasonably</span><span class="pos">adv.</span><span class="mean">상당히, 합리적으로</span><span class="deriv">reasonable(adj.)</span></div>
+   <div class="vrow"><span class="w">desirable</span><span class="pos">adj.</span><span class="mean">바람직한</span><span class="deriv">desire(v.)</span></div>
+   <div class="vrow"><span class="w">implement</span><span class="pos">v.</span><span class="mean">실행하다, 시행하다</span><span class="deriv">implementation(n.)</span></div>
+   <div class="vrow"><span class="w">guide A toward B</span><span class="pos">phr.</span><span class="mean">A를 B로 이끌다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">confidence</span><span class="pos">n.</span><span class="mean">확신, 자신</span><span class="deriv">confident(adj.)</span></div>
+   <div class="vrow"><span class="w">likely</span><span class="pos">adj.</span><span class="mean">가능성 있는, ~할 듯한</span><span class="deriv">likelihood(n.)</span></div>
+   <div class="vrow"><span class="w">outcome</span><span class="pos">n.</span><span class="mean">결과</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">inherently</span><span class="pos">adv.</span><span class="mean">본질적으로</span><span class="deriv">inherent(adj.)</span></div>
+   <div class="vrow"><span class="w">predictive ability</span><span class="pos">phr.</span><span class="mean">예측 능력</span><span class="deriv">predict(v.)</span></div>
+   <div class="vrow"><span class="w">spatial</span><span class="pos">adj.</span><span class="mean">공간적인</span><span class="deriv">space(n.)</span></div>
+   <div class="vrow"><span class="w">temporal</span><span class="pos">adj.</span><span class="mean">시간적인</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">scale</span><span class="pos">n.</span><span class="mean">규모, 척도</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">near-term</span><span class="pos">adj.</span><span class="mean">단기의</span><span class="deriv">↔ long-term</span></div>
+   <div class="vrow"><span class="w">accuracy</span><span class="pos">n.</span><span class="mean">정확도</span><span class="deriv">accurate(adj.)</span></div>
+   <div class="vrow"><span class="w">precision</span><span class="pos">n.</span><span class="mean">정밀도</span><span class="deriv">precise(adj.)</span></div>
+   <div class="vrow"><span class="w">unprecedented</span><span class="pos">adj.</span><span class="mean">전례 없는</span><span class="deriv">precedent(n.)</span></div>
+   <div class="vrow"><span class="w">unpredictable</span><span class="pos">adj.</span><span class="mean">예측 불가능한</span><span class="deriv">↔ predictable</span></div>
+   <div class="vrow"><span class="w">illustrate</span><span class="pos">v.</span><span class="mean">예시하다, 설명하다</span><span class="deriv">illustration(n.)</span></div>
+   <div class="vrow"><span class="w">uncertainty</span><span class="pos">n.</span><span class="mean">불확실성</span><span class="deriv">uncertain(adj.)</span></div>
+   <div class="vrow"><span class="w">efficacy</span><span class="pos">n.</span><span class="mean">효능, 효력</span><span class="deriv">effective(adj.)</span></div>
+   <div class="vrow"><span class="w">counter</span><span class="pos">v.</span><span class="mean">대응하다, 맞서다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">adverse</span><span class="pos">adj.</span><span class="mean">부정적인, 불리한</span><span class="deriv">adversity(n.)</span></div>
+   <div class="vrow"><span class="w">comparable</span><span class="pos">adj.</span><span class="mean">비슷한, 비교할 만한</span><span class="deriv">compare(v.)</span></div>
+   <div class="vrow"><span class="w">magnitude</span><span class="pos">n.</span><span class="mean">규모, 크기</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">stressor</span><span class="pos">n.</span><span class="mean">스트레스 요인</span><span class="deriv">stress(n.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p2-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">생태계에 개입할지 여부와 어떻게 개입할지를 결정하기 위해, 보호구역 관리자들은 대개 자신들이 개입하지 않을 경우 미래의 생태계가 어떠할지에 대한 상당히 명확한 생각을 필요로 한다. 관리 관행은 대개 더 바람직한 미래 상태를 정의하고, 생태계를 그 상태로 밀거나 이끌도록 설계된 관리 행위를 실행하는 것을 포함한다. 관리자들은 자신의 개입이 가져올 가능성 있는 결과에 대한 확신을 필요로 한다. 이 전통적이고 본질적으로 논리적인 접근법은 높은 수준의 예측 능력을 요구하며, 예측은 적절한 공간적·시간적 규모, 흔히 국지적이고 단기적인 규모에서 개발되어야 한다. 안타깝게도, 보호구역 관리에 가장 유용한 규모와 정확도, 정밀도에서 미래는 전례 없을 뿐만 아니라 예측 불가능할 것으로 보인다. 이를 예시하기 위해, 기후 변화를 예측하는 데 수반되는 불확실성, 생태계가 기후 변화에 어떻게 반응할 가능성이 있는지, 그리고 기후 변화의 부정적 영향에 대응하기 위해 취해질 수 있는 행위들의 가능성 있는 효능을 생각해 보라. 비슷한 불확실성이 다른 생태계 스트레스 요인의 미래 변화의 성격과 규모를 둘러싸고 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p2-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">예측에 의존하는 전통적 보호구역 관리 접근의 한계 — 전례 없고 예측 불가능한 미래</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">전통적 보호구역 관리는 미래 생태계를 예측하고 그 결과에 확신을 가질 수 있어야 한다는 전제 위에 서 있다. 그러나 관리에 가장 유용한 규모에서 미래는 전례가 없고 예측 불가능하며, 기후 변화 등 여러 스트레스 요인의 변화에도 비슷한 불확실성이 따른다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">전제</div><div class="t">개입 결정 = 개입하지 않을 때의 미래 생태계 예측이 필요.</div></div>
+   <div class="step"><div class="s">방식</div><div class="t">바람직한 상태 정의 + 관리 행위 실행, 결과에 대한 확신 요구.</div></div>
+   <div class="step"><div class="s">요구</div><div class="t">높은 예측 능력, 국지적·단기적 규모의 예측.</div></div>
+   <div class="step"><div class="s">반전·예시</div><div class="t">미래는 전례 없고 예측 불가능 — 기후 변화 등 불확실성이 큼.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p2-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p2q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">① 기후 변화가 생태계에 미치는 구체적 영향</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">② 보호구역 관리자가 갖추어야 할 자격 요건</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q1',1)">③ 전례 없고 예측 불가능한 미래로 인한 전통적·예측 기반 생태계 관리의 한계</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">④ 생태계 복원 기술의 발전 과정</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">⑤ 공간적·시간적 규모를 정확히 측정하는 방법</button>
+   <div class="exp" id="p2q1-e"><b>정답 ③</b> — 예측에 의존하는 전통적 관리가 전례 없고 예측 불가능한 미래 앞에서 한계를 지닌다는 것이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p2q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p2q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>The future not only promises to be unprecedented, but it also promises to be ______.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">① stable</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q2',1)">② unpredictable</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">③ desirable</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">④ profitable</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">⑤ measurable</button>
+   <div class="exp" id="p2q2-e"><b>정답 ②</b> — 뒤이어 기후 변화 예측의 불확실성을 예시하므로 미래는 '예측 불가능(unpredictable)'하다는 흐름이다.</div>
+   <button class="reset" onclick="resetQuiz('p2q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p2q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Management practices usually ①involve ②defining a more desirable future condition and ③implement management actions ④designed to guide ecosystems ⑤toward that condition.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">① involve</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">② defining</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q3',1)">③ implement</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">④ designed</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">⑤ toward</button>
+   <div class="exp" id="p2q3-e"><b>정답 ③</b> — involve는 동명사를 목적어로 취하므로 defining과 병렬을 이루어 implementing이 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p2q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p2q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">① 관리자는 개입하지 않을 경우의 미래 생태계를 그려볼 필요가 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">② 관리 관행은 바람직한 미래 상태 정의와 관리 행위 실행을 포함한다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q4',1)">③ 보호구역 관리에 가장 유용한 규모에서 미래는 정확히 예측 가능하다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">④ 전통적 접근법은 높은 수준의 예측 능력을 요구한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">⑤ 다른 생태계 스트레스 요인의 미래 변화에도 비슷한 불확실성이 있다</button>
+   <div class="exp" id="p2q4-e"><b>정답 ③</b> — 글은 그러한 규모에서 미래가 전례 없고 '예측 불가능(unpredictable)'하다고 말한다.</div>
+   <button class="reset" onclick="resetQuiz('p2q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>The traditional approach to protected area management depends on prediction, but the future promises to be both (1)__________ and (2)__________.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p2e1')">모범답안 보기</button>
+   <div class="model" id="p2e1"><span class="ml">모범답안:</span> (1) unprecedented &nbsp; (2) unpredictable</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 전통적이고 논리적인 보호구역 관리 접근법이 무엇을 요구하는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p2e2')">모범답안 보기</button>
+   <div class="model" id="p2e2"><span class="ml">모범답안:</span> This traditional and inherently logical approach requires a high degree of predictive ability, and predictions must be developed at appropriate spatial and temporal scales.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-3">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-21</div>
+  <h2>친사회적 행동의 두 경로 — 이기적 경로와 공감 기반의 이타적 경로</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(3,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(3,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(3,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(3,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(3,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(3,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p3-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Prosocial behavior—that is, behavior that is intended to help another person—can be motivated by two different pathways, according to Daniel Batson at the University of Kansas.
+  <span class="snum">2</span>One pathway, the egoistic pathway, is largely self-focused: we provide help if the rewards to us outweigh the costs.
+  <span class="snum">3</span>This pathway is the one that is operating if we hand a homeless person a dollar to make ourselves feel better.
+  <span class="snum">4</span>Doing so costs us very little—only a dollar—and the reward of doing so—avoiding the guilt we'd feel from simply walking by—is greater.
+  <span class="snum">5</span>But according to Batson's hypothesis, there is another pathway, which is other-focused—it's motivated by a genuine desire to help the other person, even if we incur a cost for doing so.
+  <span class="snum">6</span>Following this pathway, we act altruistically when we feel empathy for a person and can truly imagine a situation from their perspective.
+  <span class="snum">7</span>This ability to see the world from someone else's perspective can lead us to help, even if there are considerable costs.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p3-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Prosocial behavior—that is, behavior that is intended to help another person—can be motivated by two different pathways, according to Daniel Batson at the University of Kansas.</span></div>
+   <div class="literal"><span class="sl">Prosocial behavior—that is, behavior that is intended to help another person—can be motivated by two different pathways, / according to Daniel Batson</span><span class="kr">친사회적 행동, 즉 다른 사람을 돕고자 하는 행동은 두 가지 다른 경로로 동기 부여될 수 있다 / 대니얼 뱃슨에 따르면.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">that is (즉, 동격 설명) / 주격 관계대명사 that</span> <span class="ex">▶ behavior that is intended to help ~</span></div>
+    <div class="gi"><span class="name">be intended to V / 수동 be motivated by</span> <span class="ex">▶ can be motivated by two pathways</span> <span class="pt">★ according to (~에 따르면)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">One pathway, the egoistic pathway, is largely self-focused: we provide help if the rewards to us outweigh the costs.</span></div>
+   <div class="literal"><span class="sl">One pathway, the egoistic pathway, is largely self-focused: / we provide help if the rewards to us outweigh the costs</span><span class="kr">한 경로, 즉 이기적 경로는 대체로 자기 중심적이다: / 우리에게 돌아오는 보상이 비용을 능가하면 도움을 준다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">동격 / 콜론(부연)</span> <span class="ex">▶ One pathway, the egoistic pathway, is ~ : ~</span></div>
+    <div class="gi"><span class="name">if 조건절 / outweigh</span> <span class="ex">▶ if the rewards outweigh the costs</span> <span class="pt">★ self-focused (자기 중심적)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">This pathway is the one that is operating if we hand a homeless person a dollar to make ourselves feel better.</span></div>
+   <div class="literal"><span class="sl">This pathway is the one that is operating / if we hand a homeless person a dollar to make ourselves feel better</span><span class="kr">이 경로는 작동하는 그 경로이다 / 기분이 나아지려고 노숙자에게 1달러를 건넬 때.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">the one(=pathway) + 주격 관계대명사 that</span> <span class="ex">▶ the one that is operating</span></div>
+    <div class="gi"><span class="name">hand + IO + DO (4형식) / make + O + 동사원형</span> <span class="ex">▶ hand a homeless person a dollar / make ourselves feel better</span> <span class="pt">★ if 조건절</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">Doing so costs us very little—only a dollar—and the reward of doing so—avoiding the guilt we'd feel from simply walking by—is greater.</span></div>
+   <div class="literal"><span class="sl">Doing so costs us very little—only a dollar—/ and the reward of doing so—avoiding the guilt we'd feel from simply walking by—is greater</span><span class="kr">그렇게 하는 것은 우리에게 거의 비용이 들지 않으며 — 단지 1달러일 뿐 — / 그렇게 하는 것의 보상 — 그냥 지나칠 때 느낄 죄책감을 피하는 것 — 이 더 크다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">동명사 주어 / cost + 사람 + 비용 (4형식)</span> <span class="ex">▶ Doing so costs us very little</span></div>
+    <div class="gi"><span class="name">the reward of + 동명사 / 목적격 관계대명사 생략</span> <span class="ex">▶ the guilt (that) we'd feel</span> <span class="pt">★ 대시 삽입구 (부연)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">But according to Batson's hypothesis, there is another pathway, which is other-focused—it's motivated by a genuine desire to help the other person, even if we incur a cost for doing so.</span></div>
+   <div class="literal"><span class="sl">there is another pathway, which is other-focused—/ it's motivated by a genuine desire to help the other person, / even if we incur a cost for doing so</span><span class="kr">또 다른 경로가 있는데, 그것은 타인 중심적이다 — / 그것은 다른 사람을 돕고자 하는 진정한 욕구에 의해 동기 부여된다 / 그렇게 함으로써 비용을 치르더라도.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">계속적 관계대명사 which</span> <span class="ex">▶ another pathway, which is other-focused</span></div>
+    <div class="gi"><span class="name">a desire to V / even if 양보</span> <span class="ex">▶ a genuine desire to help ~ / even if we incur a cost</span> <span class="pt">★ incur a cost (비용을 치르다)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Following this pathway, we act altruistically when we feel empathy for a person and can truly imagine a situation from their perspective.</span></div>
+   <div class="literal"><span class="sl">Following this pathway, we act altruistically / when we feel empathy for a person and can truly imagine a situation from their perspective</span><span class="kr">이 경로를 따를 때 우리는 이타적으로 행동한다 / 어떤 사람에게 공감을 느끼고 그들의 관점에서 상황을 진정으로 상상할 수 있을 때.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">분사구문 Following ~</span> <span class="ex">▶ Following this pathway, we act ~</span></div>
+    <div class="gi"><span class="name">when 시간절 + 동사 병렬</span> <span class="ex">▶ when we feel empathy ~ and can imagine ~</span> <span class="pt">★ from one's perspective (~의 관점에서)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">This ability to see the world from someone else's perspective can lead us to help, even if there are considerable costs.</span></div>
+   <div class="literal"><span class="sl">This ability to see the world from someone else's perspective can lead us to help, / even if there are considerable costs</span><span class="kr">세상을 다른 누군가의 관점에서 보는 이 능력은 우리가 돕도록 이끌 수 있다 / 상당한 비용이 따르더라도.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">the ability to V / lead A to V</span> <span class="ex">▶ This ability to see ~ can lead us to help</span></div>
+    <div class="gi"><span class="name">even if 양보</span> <span class="ex">▶ even if there are considerable costs</span> <span class="pt">★ considerable (상당한)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p3-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">prosocial behavior</span><span class="pos">phr.</span><span class="mean">친사회적 행동</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">that is</span><span class="pos">phr.</span><span class="mean">즉, 다시 말해</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">be intended to</span><span class="pos">phr.</span><span class="mean">~하도록 의도되다</span><span class="deriv">intend(v.)</span></div>
+   <div class="vrow"><span class="w">motivate</span><span class="pos">v.</span><span class="mean">동기를 부여하다</span><span class="deriv">motivation(n.)</span></div>
+   <div class="vrow"><span class="w">pathway</span><span class="pos">n.</span><span class="mean">경로, 통로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">egoistic</span><span class="pos">adj.</span><span class="mean">이기적인</span><span class="deriv">ego(n.)</span></div>
+   <div class="vrow"><span class="w">self-focused</span><span class="pos">adj.</span><span class="mean">자기 중심적인</span><span class="deriv">↔ other-focused</span></div>
+   <div class="vrow"><span class="w">reward</span><span class="pos">n.</span><span class="mean">보상</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">outweigh</span><span class="pos">v.</span><span class="mean">~보다 더 크다, 능가하다</span><span class="deriv">weigh(v.)</span></div>
+   <div class="vrow"><span class="w">cost</span><span class="pos">n./v.</span><span class="mean">비용; (비용이) 들다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">operate</span><span class="pos">v.</span><span class="mean">작동하다</span><span class="deriv">operation(n.)</span></div>
+   <div class="vrow"><span class="w">hand</span><span class="pos">v.</span><span class="mean">건네다, 전하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">guilt</span><span class="pos">n.</span><span class="mean">죄책감</span><span class="deriv">guilty(adj.)</span></div>
+   <div class="vrow"><span class="w">walk by</span><span class="pos">phr.</span><span class="mean">그냥 지나가다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">hypothesis</span><span class="pos">n.</span><span class="mean">가설</span><span class="deriv">hypothetical(adj.)</span></div>
+   <div class="vrow"><span class="w">other-focused</span><span class="pos">adj.</span><span class="mean">타인 중심적인</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">genuine</span><span class="pos">adj.</span><span class="mean">진정한, 진짜의</span><span class="deriv">genuinely(adv.)</span></div>
+   <div class="vrow"><span class="w">desire</span><span class="pos">n.</span><span class="mean">욕구, 바람</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">incur</span><span class="pos">v.</span><span class="mean">초래하다, (비용을) 치르다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">altruistically</span><span class="pos">adv.</span><span class="mean">이타적으로</span><span class="deriv">altruism(n.)</span></div>
+   <div class="vrow"><span class="w">empathy</span><span class="pos">n.</span><span class="mean">공감</span><span class="deriv">empathetic(adj.)</span></div>
+   <div class="vrow"><span class="w">perspective</span><span class="pos">n.</span><span class="mean">관점, 시각</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">considerable</span><span class="pos">adj.</span><span class="mean">상당한</span><span class="deriv">consider(v.)</span></div>
+   <div class="vrow"><span class="w">lead A to V</span><span class="pos">phr.</span><span class="mean">A가 ~하도록 이끌다</span><span class="deriv">—</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p3-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">친사회적 행동, 즉 다른 사람을 돕고자 하는 행동은, 캔자스 대학의 대니얼 뱃슨에 따르면 두 가지 서로 다른 경로에 의해 동기 부여될 수 있다. 한 경로, 즉 이기적 경로는 대체로 자기 중심적이다. 우리는 우리에게 돌아오는 보상이 비용을 능가할 때 도움을 준다. 이 경로는 우리가 스스로 기분이 나아지려고 노숙자에게 1달러를 건넬 때 작동하는 경로이다. 그렇게 하는 것은 우리에게 거의 비용이 들지 않으며 — 단지 1달러일 뿐 — 그렇게 하는 것의 보상, 즉 그냥 지나칠 때 느낄 죄책감을 피하는 것이 더 크다. 그러나 뱃슨의 가설에 따르면 또 다른 경로가 있는데, 그것은 타인 중심적이다. 그것은 우리가 그렇게 함으로써 비용을 치르더라도 다른 사람을 돕고자 하는 진정한 욕구에 의해 동기 부여된다. 이 경로를 따를 때, 우리는 어떤 사람에게 공감을 느끼고 그들의 관점에서 상황을 진정으로 상상할 수 있을 때 이타적으로 행동한다. 세상을 다른 누군가의 관점에서 보는 이 능력은, 상당한 비용이 따르더라도 우리가 돕도록 이끌 수 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p3-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">친사회적 행동의 두 경로 — 이기적(자기 중심) 경로와 공감 기반의 이타적(타인 중심) 경로</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">뱃슨에 따르면 친사회적 행동에는 두 경로가 있다. 보상이 비용을 능가할 때 돕는 이기적 경로와, 비용을 감수하고도 공감과 관점 취하기에서 비롯되는 진정한 욕구로 돕는 타인 중심의 이타적 경로다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">도입</div><div class="t">친사회적 행동의 두 경로 (뱃슨).</div></div>
+   <div class="step"><div class="s">경로1</div><div class="t">이기적·자기 중심: 보상 > 비용일 때 돕는다.</div></div>
+   <div class="step"><div class="s">예시</div><div class="t">노숙자에게 1달러 — 죄책감 회피라는 보상이 더 큼.</div></div>
+   <div class="step"><div class="s">경로2·결론</div><div class="t">타인 중심: 공감·관점 취하기 → 비용을 감수하는 이타적 행동.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p3-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p3q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">① 노숙자를 효과적으로 돕는 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">② 공감 능력을 기르는 훈련법</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q1',1)">③ 친사회적 행동을 이끄는 두 경로 — 이기적 경로와 공감 기반의 이타적 경로</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">④ 보상과 비용을 계산하는 합리적 의사결정</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">⑤ 이타심이 사회에 주는 경제적 이익</button>
+   <div class="exp" id="p3q1-e"><b>정답 ③</b> — 뱃슨의 두 경로(이기적 vs 공감 기반의 이타적)를 대비하는 것이 글의 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p3q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p3q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>According to Batson's hypothesis, there is another pathway, which is ______—it's motivated by a genuine desire to help the other person.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">① self-focused</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q2',1)">② other-focused</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">③ profit-driven</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">④ rule-based</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">⑤ cost-free</button>
+   <div class="exp" id="p3q2-e"><b>정답 ②</b> — 이기적(self-focused) 경로와 대비되는, 타인을 돕고자 하는 '타인 중심(other-focused)' 경로이다.</div>
+   <button class="reset" onclick="resetQuiz('p3q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p3q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>This pathway is the one ①that is operating ②if we ③hand a homeless person a dollar to make ourselves ④to feel ⑤better.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">① that</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">② if</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">③ hand</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q3',1)">④ to feel</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">⑤ better</button>
+   <div class="exp" id="p3q3-e"><b>정답 ④</b> — 사역동사 make는 목적격보어로 동사원형을 취하므로 to feel이 아니라 feel이 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p3q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p3q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">① 친사회적 행동은 다른 사람을 돕고자 하는 행동이다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">② 이기적 경로에서는 보상이 비용을 능가할 때 돕는다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q4',1)">③ 타인 중심 경로는 비용이 들면 결코 작동하지 않는다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">④ 노숙자에게 1달러를 주는 것은 이기적 경로의 예이다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">⑤ 공감과 관점 취하기는 이타적 행동으로 이어질 수 있다</button>
+   <div class="exp" id="p3q4-e"><b>정답 ③</b> — 타인 중심 경로는 비용을 치르더라도 돕고자 하는 진정한 욕구에서 작동한다.</div>
+   <button class="reset" onclick="resetQuiz('p3q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Batson distinguishes a self-focused, (1)__________ pathway from an other-focused pathway driven by (2)__________ for another person.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p3e1')">모범답안 보기</button>
+   <div class="model" id="p3e1"><span class="ml">모범답안:</span> (1) egoistic &nbsp; (2) empathy</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 타인 중심(이타적) 경로를 따를 때 우리가 언제 이타적으로 행동하는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p3e2')">모범답안 보기</button>
+   <div class="model" id="p3e2"><span class="ml">모범답안:</span> Following this pathway, we act altruistically when we feel empathy for a person and can truly imagine a situation from their perspective.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-4">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-22</div>
+  <h2>외적 조정과 내적 동기 — 지속적 변화에는 '공명'이 필요하다</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(4,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(4,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(4,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(4,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(4,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(4,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p4-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Our behaviour can be modified externally without there being strong personal motivation.
+  <span class="snum">2</span>Everything from our supermarket shopping and online browsing choices are examples of how our actions are shaped without our conscious choice or motivation.
+  <span class="snum">3</span>However, when processes police us but fail to truly influence us, we do not continue with the behaviours after the processes are removed.
+  <span class="snum">4</span>This is passive engagement rather than ownership.
+  <span class="snum">5</span>A better way in which we can be externally supported to take action is by having friends who encourage us.
+  <span class="snum">6</span>You may not be sold on going vegan, but yet give veganism a try at the start of the year because some of your friends suggest you do it together.
+  <span class="snum">7</span>Without the anchor of intrinsic motivation however, even a small bump in the road may reset you back; we may go back to eating meat in February when the social support has disappeared.
+  <span class="snum">8</span>Resonance helps us connect to our internal motivation to change rather than being 'pushed' from the outside, and in turn helps us form a habit, where our self-concept makes a shift from 'someone who does not like cycling' to 'someone who cycles'.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p4-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Our behaviour can be modified externally without there being strong personal motivation.</span></div>
+   <div class="literal"><span class="sl">Our behaviour can be modified externally / without there being strong personal motivation</span><span class="kr">우리의 행동은 외부적으로 수정될 수 있다 / 강한 개인적 동기가 없어도.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">조동사 수동 (can be modified)</span> <span class="ex">▶ behaviour can be modified externally</span></div>
+    <div class="gi"><span class="name">without + there being (동명사)</span> <span class="ex">▶ without there being ~ motivation</span> <span class="pt">★ there is의 동명사형</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Everything from our supermarket shopping and online browsing choices are examples of how our actions are shaped without our conscious choice or motivation.</span></div>
+   <div class="literal"><span class="sl">Everything from our supermarket shopping and online browsing choices are examples of / how our actions are shaped without our conscious choice or motivation</span><span class="kr">슈퍼마켓 쇼핑부터 온라인 탐색 선택까지 모든 것은 ~의 예이다 / 우리의 행동이 의식적 선택이나 동기 없이 어떻게 형성되는지.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">의문사절 (how ~ are shaped)</span> <span class="ex">▶ examples of how our actions are shaped</span></div>
+    <div class="gi"><span class="name">수동태 / 주어–동사 수일치 유의</span> <span class="ex">▶ are shaped (수동) ★ 주어 Everything은 단수 → is가 원칙(어법 포인트)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">However, when processes police us but fail to truly influence us, we do not continue with the behaviours after the processes are removed.</span></div>
+   <div class="literal"><span class="sl">However, when processes police us but fail to truly influence us, / we do not continue with the behaviours after the processes are removed</span><span class="kr">그러나 어떤 과정이 우리를 단속하지만 진정으로 영향을 주지는 못할 때 / 우리는 그 과정이 제거된 후에는 그 행동을 지속하지 않는다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">동사 police (단속하다) / fail to V</span> <span class="ex">▶ processes police us but fail to influence ~</span></div>
+    <div class="gi"><span class="name">when / after 시간절 (수동)</span> <span class="ex">▶ after the processes are removed</span> <span class="pt">★ continue with (~을 지속하다)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">This is passive engagement rather than ownership.</span></div>
+   <div class="literal"><span class="sl">This is passive engagement / rather than ownership</span><span class="kr">이것은 수동적 참여이다 / 주인의식이 아니라.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">A rather than B (B가 아니라 A)</span> <span class="ex">▶ passive engagement rather than ownership</span></div>
+    <div class="gi"><span class="ex">▶ engagement(참여) / ownership(주인의식) 대비</span> <span class="pt">★ 핵심 개념 대조</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">A better way in which we can be externally supported to take action is by having friends who encourage us.</span></div>
+   <div class="literal"><span class="sl">A better way in which we can be externally supported to take action / is by having friends who encourage us</span><span class="kr">우리가 행동에 나서도록 외부에서 지원받을 수 있는 더 나은 방법은 / 우리를 격려하는 친구를 두는 것이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">전치사+관계대명사 (in which)</span> <span class="ex">▶ a way in which we can be supported</span></div>
+    <div class="gi"><span class="name">보어 by+동명사 / 주격 관계대명사 who</span> <span class="ex">▶ is by having friends who encourage us</span> <span class="pt">★ be supported to V (수동)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">You may not be sold on going vegan, but yet give veganism a try at the start of the year because some of your friends suggest you do it together.</span></div>
+   <div class="literal"><span class="sl">You may not be sold on going vegan, / but yet give veganism a try at the start of the year / because some of your friends suggest you do it together</span><span class="kr">당신은 비건이 되는 것에 확신이 없을 수도 있지만 / 그래도 연초에 비건 식생활을 시도해 본다 / 친구 몇몇이 함께 하자고 제안하기 때문에.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">be sold on (~을 확신하다) / give A a try</span> <span class="ex">▶ not be sold on going vegan / give veganism a try</span></div>
+    <div class="gi"><span class="name">제안 동사 suggest + (should) 원형</span> <span class="ex">▶ suggest you do it together</span> <span class="pt">★ because 이유절</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">Without the anchor of intrinsic motivation however, even a small bump in the road may reset you back; we may go back to eating meat in February when the social support has disappeared.</span></div>
+   <div class="literal"><span class="sl">Without the anchor of intrinsic motivation however, even a small bump in the road may reset you back; / we may go back to eating meat in February when the social support has disappeared</span><span class="kr">그러나 내재적 동기라는 닻이 없으면, 길 위의 작은 요철 하나도 당신을 원래대로 되돌릴 수 있다 / 사회적 지지가 사라지는 2월이 되면 우리는 다시 고기를 먹는 것으로 돌아갈 수도 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Without ~ (조건) / 강조 even</span> <span class="ex">▶ Without the anchor ~ / even a small bump</span></div>
+    <div class="gi"><span class="name">go back to + 동명사 / when + 현재완료</span> <span class="ex">▶ go back to eating ~ when ~ has disappeared</span> <span class="pt">★ anchor (닻, 버팀목)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">8</span><span class="etext">Resonance helps us connect to our internal motivation to change rather than being 'pushed' from the outside, and in turn helps us form a habit, where our self-concept makes a shift from 'someone who does not like cycling' to 'someone who cycles'.</span></div>
+   <div class="literal"><span class="sl">Resonance helps us connect to our internal motivation to change rather than being 'pushed' from the outside, / and in turn helps us form a habit, where our self-concept makes a shift from 'someone who does not like cycling' to 'someone who cycles'</span><span class="kr">공명은 우리가 외부에서 '떠밀리는' 것이 아니라 변화하려는 내적 동기에 연결되도록 돕고 / 결과적으로 습관을 형성하도록 도와, 그 안에서 자아 개념이 '자전거를 싫어하는 사람'에서 '자전거를 타는 사람'으로 전환된다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">help + O + 동사원형 / A rather than B</span> <span class="ex">▶ helps us connect ~ rather than being pushed ~</span></div>
+    <div class="gi"><span class="name">관계부사 where (계속적) / make a shift from A to B</span> <span class="ex">▶ a habit, where our self-concept makes a shift ~</span> <span class="pt">★ in turn (결과적으로)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p4-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">modify</span><span class="pos">v.</span><span class="mean">수정하다, 바꾸다</span><span class="deriv">modification(n.)</span></div>
+   <div class="vrow"><span class="w">externally</span><span class="pos">adv.</span><span class="mean">외부적으로</span><span class="deriv">external(adj.)</span></div>
+   <div class="vrow"><span class="w">browsing</span><span class="pos">n.</span><span class="mean">(온라인) 둘러보기, 탐색</span><span class="deriv">browse(v.)</span></div>
+   <div class="vrow"><span class="w">shape</span><span class="pos">v.</span><span class="mean">형성하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">conscious</span><span class="pos">adj.</span><span class="mean">의식적인</span><span class="deriv">consciousness(n.)</span></div>
+   <div class="vrow"><span class="w">police</span><span class="pos">v.</span><span class="mean">단속하다, 감시하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">fail to</span><span class="pos">phr.</span><span class="mean">~하지 못하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">passive</span><span class="pos">adj.</span><span class="mean">수동적인</span><span class="deriv">↔ active</span></div>
+   <div class="vrow"><span class="w">engagement</span><span class="pos">n.</span><span class="mean">참여, 관여</span><span class="deriv">engage(v.)</span></div>
+   <div class="vrow"><span class="w">ownership</span><span class="pos">n.</span><span class="mean">주인의식, 소유</span><span class="deriv">own(v.)</span></div>
+   <div class="vrow"><span class="w">take action</span><span class="pos">phr.</span><span class="mean">행동을 취하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">encourage</span><span class="pos">v.</span><span class="mean">격려하다, 권장하다</span><span class="deriv">encouragement(n.)</span></div>
+   <div class="vrow"><span class="w">be sold on</span><span class="pos">phr.</span><span class="mean">~을 확신하다, 마음에 들어하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">give ~ a try</span><span class="pos">phr.</span><span class="mean">~을 시도해 보다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">intrinsic motivation</span><span class="pos">phr.</span><span class="mean">내재적 동기</span><span class="deriv">↔ extrinsic</span></div>
+   <div class="vrow"><span class="w">anchor</span><span class="pos">n.</span><span class="mean">닻, 버팀목</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">bump</span><span class="pos">n.</span><span class="mean">요철, 장애</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">reset</span><span class="pos">v.</span><span class="mean">되돌리다, 초기화하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">social support</span><span class="pos">phr.</span><span class="mean">사회적 지지</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">resonance</span><span class="pos">n.</span><span class="mean">공명, 울림</span><span class="deriv">resonate(v.)</span></div>
+   <div class="vrow"><span class="w">internal</span><span class="pos">adj.</span><span class="mean">내적인</span><span class="deriv">↔ external</span></div>
+   <div class="vrow"><span class="w">in turn</span><span class="pos">phr.</span><span class="mean">결과적으로, 차례로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">form a habit</span><span class="pos">phr.</span><span class="mean">습관을 형성하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">self-concept</span><span class="pos">n.</span><span class="mean">자아 개념</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">make a shift</span><span class="pos">phr.</span><span class="mean">전환하다, 옮겨가다</span><span class="deriv">shift(n.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p4-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">우리의 행동은 강한 개인적 동기가 없어도 외부적으로 바뀔 수 있다. 슈퍼마켓 쇼핑부터 온라인 탐색 선택에 이르기까지 모든 것은 우리의 행동이 의식적 선택이나 동기 없이 어떻게 형성되는지를 보여 주는 예이다. 그러나 어떤 과정이 우리를 단속하기는 하지만 진정으로 영향을 주지는 못할 때, 우리는 그 과정이 제거된 후에는 그 행동을 지속하지 않는다. 이것은 주인의식이 아니라 수동적 참여이다. 우리가 행동에 나서도록 외부에서 지원받을 수 있는 더 나은 방법은 우리를 격려해 주는 친구를 두는 것이다. 당신은 비건이 되는 것에 확신이 없을 수도 있지만, 그래도 친구 몇몇이 함께 해 보자고 제안하기 때문에 연초에 비건 식생활을 한번 시도해 본다. 그러나 내재적 동기라는 닻이 없으면, 길 위의 작은 요철 하나만으로도 당신을 원래대로 되돌릴 수 있다. 사회적 지지가 사라지는 2월이 되면 우리는 다시 고기를 먹는 것으로 되돌아갈 수도 있다. 공명은 우리가 외부에서 '떠밀리는' 것이 아니라 변화하려는 내적 동기에 연결되도록 돕고, 결과적으로 습관을 형성하도록 도와주는데, 그 안에서 우리의 자아 개념은 '자전거 타기를 좋아하지 않는 사람'에서 '자전거를 타는 사람'으로 전환된다.</div>
+ </div>
+
+ <div class="tab-panel" id="p4-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">외부 조정만으로는 지속되지 않는 행동 변화와, 내재적 동기·공명의 중요성</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">외부적으로 조정된 행동이나 친구의 격려는 그 외적 요인이 사라지면 지속되지 않는 수동적 참여에 그친다. 지속적 변화와 습관 형성에는 외부의 떠밀림이 아니라 내적 동기에 연결되는 '공명'이 필요하다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">현상</div><div class="t">행동은 강한 동기 없이도 외부적으로 조정될 수 있다.</div></div>
+   <div class="step"><div class="s">한계</div><div class="t">외적 과정이 사라지면 행동 중단 = 수동적 참여.</div></div>
+   <div class="step"><div class="s">대안·한계</div><div class="t">친구의 격려도 내적 동기 없으면 곧 원래대로 되돌아감.</div></div>
+   <div class="step"><div class="s">결론</div><div class="t">공명 → 내적 동기 연결 → 습관·자아 개념 전환.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p4-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p4q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">① 친구가 식습관에 미치는 영향</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">② 외부 자극을 활용한 효과적인 마케팅 전략</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q1',1)">③ 외부 조정만으로는 지속되지 않는 행동 변화와 내재적 동기·공명의 중요성</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">④ 비건 식생활이 주는 건강상의 이점</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">⑤ 습관 형성에 필요한 시간의 길이</button>
+   <div class="exp" id="p4q1-e"><b>정답 ③</b> — 외적 조정은 그 요인이 사라지면 지속되지 않으며, 지속적 변화에는 내적 동기에 연결되는 공명이 필요하다는 것이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p4q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p4q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>Resonance helps us connect to our ______ motivation to change rather than being 'pushed' from the outside.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">① external</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q2',1)">② internal</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">③ financial</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">④ temporary</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">⑤ social</button>
+   <div class="exp" id="p4q2-e"><b>정답 ②</b> — 외부에서 떠밀리는 것과 대비되는 '내적(internal)' 동기에 연결되도록 돕는다.</div>
+   <button class="reset" onclick="resetQuiz('p4q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p4q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Everything from our supermarket shopping and online browsing choices ①are examples of ②how our actions ③are shaped ④without our conscious choice ⑤or motivation.</div>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q3',1)">① are</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">② how</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">③ are shaped</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">④ without</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">⑤ or</button>
+   <div class="exp" id="p4q3-e"><b>정답 ①</b> — 주어가 Everything(단수)이므로 are가 아니라 is가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p4q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p4q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">① 행동은 강한 개인적 동기 없이도 외부적으로 바뀔 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">② 외적 과정이 영향을 주지 못하면 제거 후 행동이 지속되지 않는다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q4',1)">③ 친구의 격려로 시작한 행동은 내적 동기 없이도 끝까지 유지된다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">④ 공명은 외부의 떠밀림이 아닌 내적 동기에 연결되도록 돕는다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">⑤ 공명은 자아 개념의 전환과 습관 형성을 돕는다</button>
+   <div class="exp" id="p4q4-e"><b>정답 ③</b> — 내적 동기라는 닻이 없으면 작은 장애에도 원래 상태로 되돌아간다고 했다.</div>
+   <button class="reset" onclick="resetQuiz('p4q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>External support without (1)__________ motivation leads only to passive engagement, while (2)__________ helps us connect to our internal motivation and form lasting habits.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p4e1')">모범답안 보기</button>
+   <div class="model" id="p4e1"><span class="ml">모범답안:</span> (1) intrinsic &nbsp; (2) resonance</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 공명(resonance)이 우리가 무엇에 연결되도록 돕고 그 결과 무엇이 일어나는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p4e2')">모범답안 보기</button>
+   <div class="model" id="p4e2"><span class="ml">모범답안:</span> Resonance helps us connect to our internal motivation to change rather than being pushed from the outside, and in turn helps us form a habit.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-5">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-23</div>
+  <h2>측정 배출량 기반 환경세 — 정밀한 감축 유인과 측정 비용의 한계</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(5,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(5,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(5,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(5,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(5,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(5,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p5-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Environmental taxes based directly on measured emissions can, in principle, be very precisely targeted to the policy's environmental objectives.
+  <span class="snum">2</span>If a firm pollutes more, it pays additional tax directly in proportion to the rise in emissions.
+  <span class="snum">3</span>The polluter thus has an incentive to reduce emissions in any manner that is less costly per unit of abatement than the tax on each unit of residual emissions.
+  <span class="snum">4</span>The great attraction of basing the tax directly on measured emissions is that the actions the polluter can take to reduce tax liability are actions that also reduce emissions.
+  <span class="snum">5</span>Continuous emissions measurement can be costly, particularly where there are many separate sources of emissions, and for many pollution problems this may be a major disincentive to direct taxation of emissions.
+  <span class="snum">6</span>Nevertheless, the technologies available for monitoring the concentrations and flows of particular substances in waste discharges have been developing rapidly.
+  <span class="snum">7</span>In the future, it may be possible to think of taxing measured emissions in a wider range of applications.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p5-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Environmental taxes based directly on measured emissions can, in principle, be very precisely targeted to the policy's environmental objectives.</span></div>
+   <div class="literal"><span class="sl">Environmental taxes based directly on measured emissions / can, in principle, be very precisely targeted to the policy's environmental objectives</span><span class="kr">측정된 배출량에 직접 기반한 환경세는 / 원칙적으로 정책의 환경 목표에 매우 정밀하게 겨냥될 수 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">과거분사 후치 수식 / 조동사 수동</span> <span class="ex">▶ taxes based on ~ can be targeted</span></div>
+    <div class="gi"><span class="name">be targeted to / in principle</span> <span class="ex">▶ targeted to the objectives / in principle(원칙적으로)</span> <span class="pt">★ precisely (정밀하게)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">If a firm pollutes more, it pays additional tax directly in proportion to the rise in emissions.</span></div>
+   <div class="literal"><span class="sl">If a firm pollutes more, / it pays additional tax directly in proportion to the rise in emissions</span><span class="kr">기업이 더 많이 오염시키면 / 그 기업은 배출량 증가에 정비례하여 추가 세금을 직접 낸다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">조건절 If</span> <span class="ex">▶ If a firm pollutes more, it pays ~</span></div>
+    <div class="gi"><span class="name">in proportion to (~에 비례하여)</span> <span class="ex">▶ in proportion to the rise in emissions</span> <span class="pt">★ directly (직접, 정비례)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">The polluter thus has an incentive to reduce emissions in any manner that is less costly per unit of abatement than the tax on each unit of residual emissions.</span></div>
+   <div class="literal"><span class="sl">The polluter thus has an incentive to reduce emissions / in any manner that is less costly per unit of abatement / than the tax on each unit of residual emissions</span><span class="kr">따라서 오염자는 배출을 줄일 유인을 갖는다 / 감축 단위당 비용이 더 적게 드는 어떤 방식으로든 / 잔여 배출량 단위당 세금보다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">incentive to V / 주격 관계대명사 that</span> <span class="ex">▶ incentive to reduce ~ / manner that is less costly</span></div>
+    <div class="gi"><span class="name">비교 less ~ than / per unit of</span> <span class="ex">▶ less costly per unit of abatement than ~</span> <span class="pt">★ thus (따라서)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">The great attraction of basing the tax directly on measured emissions is that the actions the polluter can take to reduce tax liability are actions that also reduce emissions.</span></div>
+   <div class="literal"><span class="sl">The great attraction of basing the tax directly on measured emissions is / that the actions (the polluter can take to reduce tax liability) are actions that also reduce emissions</span><span class="kr">세금을 측정된 배출량에 직접 기반하는 것의 큰 매력은 / 오염자가 세금 부담을 줄이려 취할 수 있는 행동이 동시에 배출도 줄이는 행동이라는 점이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">동명사 주어 / 보어 that절</span> <span class="ex">▶ The attraction of basing ~ is that ~</span></div>
+    <div class="gi"><span class="name">목적격 관계대명사 생략 / 주격 that</span> <span class="ex">▶ actions (that) the polluter can take ~ / actions that also reduce ~</span> <span class="pt">★ tax liability (납세 부담)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Continuous emissions measurement can be costly, particularly where there are many separate sources of emissions, and for many pollution problems this may be a major disincentive to direct taxation of emissions.</span></div>
+   <div class="literal"><span class="sl">Continuous emissions measurement can be costly, particularly where there are many separate sources of emissions, / and for many pollution problems this may be a major disincentive to direct taxation of emissions</span><span class="kr">지속적인 배출 측정은 비용이 많이 들 수 있는데, 특히 배출원이 여러 개로 나뉘어 있는 경우에 그렇다 / 그리고 많은 오염 문제에서 이는 배출에 대한 직접 과세를 막는 큰 장애 요인일 수 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">can be + 형용사 / where(상황) 부사절</span> <span class="ex">▶ can be costly, particularly where there are ~</span></div>
+    <div class="gi"><span class="name">disincentive to + 명사</span> <span class="ex">▶ a disincentive to direct taxation</span> <span class="pt">★ separate sources (분산된 배출원)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Nevertheless, the technologies available for monitoring the concentrations and flows of particular substances in waste discharges have been developing rapidly.</span></div>
+   <div class="literal"><span class="sl">Nevertheless, the technologies available for monitoring the concentrations and flows of particular substances in waste discharges / have been developing rapidly</span><span class="kr">그럼에도 불구하고, 폐기물 배출에서 특정 물질의 농도와 흐름을 감시하는 데 이용 가능한 기술은 / 빠르게 발전해 왔다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">형용사 available 후치 수식 / for + 동명사</span> <span class="ex">▶ technologies available for monitoring ~</span></div>
+    <div class="gi"><span class="name">현재완료진행 (have been developing)</span> <span class="ex">▶ have been developing rapidly</span> <span class="pt">★ Nevertheless (그럼에도)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">In the future, it may be possible to think of taxing measured emissions in a wider range of applications.</span></div>
+   <div class="literal"><span class="sl">In the future, it may be possible to think of taxing measured emissions / in a wider range of applications</span><span class="kr">미래에는 측정된 배출량에 과세하는 것을 고려하는 것이 가능할 수도 있다 / 더 넓은 범위의 적용 분야에서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">가주어 it ~ to부정사</span> <span class="ex">▶ it may be possible to think of ~</span></div>
+    <div class="gi"><span class="name">think of + 동명사</span> <span class="ex">▶ think of taxing ~</span> <span class="pt">★ a wider range of (더 넓은 범위의)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p5-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">environmental tax</span><span class="pos">phr.</span><span class="mean">환경세</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">emissions</span><span class="pos">n.</span><span class="mean">배출(량)</span><span class="deriv">emit(v.)</span></div>
+   <div class="vrow"><span class="w">in principle</span><span class="pos">phr.</span><span class="mean">원칙적으로</span><span class="deriv">principle(n.)</span></div>
+   <div class="vrow"><span class="w">precisely</span><span class="pos">adv.</span><span class="mean">정밀하게, 정확히</span><span class="deriv">precise(adj.)</span></div>
+   <div class="vrow"><span class="w">target</span><span class="pos">v.</span><span class="mean">겨냥하다, 목표로 삼다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">objective</span><span class="pos">n.</span><span class="mean">목표, 목적</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">pollute</span><span class="pos">v.</span><span class="mean">오염시키다</span><span class="deriv">pollution(n.)</span></div>
+   <div class="vrow"><span class="w">in proportion to</span><span class="pos">phr.</span><span class="mean">~에 비례하여</span><span class="deriv">proportion(n.)</span></div>
+   <div class="vrow"><span class="w">incentive</span><span class="pos">n.</span><span class="mean">유인, 동기</span><span class="deriv">↔ disincentive</span></div>
+   <div class="vrow"><span class="w">abatement</span><span class="pos">n.</span><span class="mean">(오염) 감축, 완화</span><span class="deriv">abate(v.)</span></div>
+   <div class="vrow"><span class="w">per unit</span><span class="pos">phr.</span><span class="mean">단위당</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">residual</span><span class="pos">adj.</span><span class="mean">잔여의, 남은</span><span class="deriv">residue(n.)</span></div>
+   <div class="vrow"><span class="w">attraction</span><span class="pos">n.</span><span class="mean">매력</span><span class="deriv">attract(v.)</span></div>
+   <div class="vrow"><span class="w">tax liability</span><span class="pos">phr.</span><span class="mean">납세 부담, 세금 의무</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">continuous</span><span class="pos">adj.</span><span class="mean">지속적인, 연속적인</span><span class="deriv">continue(v.)</span></div>
+   <div class="vrow"><span class="w">costly</span><span class="pos">adj.</span><span class="mean">비용이 많이 드는</span><span class="deriv">cost(n.)</span></div>
+   <div class="vrow"><span class="w">disincentive</span><span class="pos">n.</span><span class="mean">억제 요인, 방해 요인</span><span class="deriv">↔ incentive</span></div>
+   <div class="vrow"><span class="w">taxation</span><span class="pos">n.</span><span class="mean">과세, 징세</span><span class="deriv">tax(n.)</span></div>
+   <div class="vrow"><span class="w">monitor</span><span class="pos">v.</span><span class="mean">감시하다, 측정하다</span><span class="deriv">monitoring(n.)</span></div>
+   <div class="vrow"><span class="w">concentration</span><span class="pos">n.</span><span class="mean">농도; 집중</span><span class="deriv">concentrate(v.)</span></div>
+   <div class="vrow"><span class="w">substance</span><span class="pos">n.</span><span class="mean">물질</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">waste discharge</span><span class="pos">phr.</span><span class="mean">폐기물 배출</span><span class="deriv">discharge(v.)</span></div>
+   <div class="vrow"><span class="w">application</span><span class="pos">n.</span><span class="mean">적용, 응용</span><span class="deriv">apply(v.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p5-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">측정된 배출량에 직접 기반한 환경세는 원칙적으로 정책의 환경 목표에 매우 정밀하게 겨냥될 수 있다. 기업이 더 많이 오염시키면, 그 기업은 배출량 증가에 정비례하여 추가 세금을 직접 낸다. 따라서 오염자는 잔여 배출량 단위당 부과되는 세금보다 감축 단위당 비용이 더 적게 드는 어떤 방식으로든 배출을 줄일 유인을 갖는다. 세금을 측정된 배출량에 직접 기반하는 것의 큰 매력은, 오염자가 세금 부담을 줄이기 위해 취할 수 있는 행동이 동시에 배출도 줄이는 행동이라는 점이다. 지속적인 배출 측정은 비용이 많이 들 수 있는데, 특히 배출원이 여러 개로 나뉘어 있는 경우에 그러하며, 많은 오염 문제에서 이는 배출에 대한 직접 과세를 가로막는 큰 장애 요인이 될 수 있다. 그럼에도 불구하고, 폐기물 배출에서 특정 물질의 농도와 흐름을 감시하는 데 이용할 수 있는 기술은 빠르게 발전해 왔다. 미래에는 더 넓은 범위의 적용 분야에서 측정된 배출량에 과세하는 것을 고려하는 것이 가능할 수도 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p5-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">측정 배출량 기반 환경세의 정밀한 감축 유인과 측정 비용의 한계, 그리고 기술 발전 전망</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">측정 배출량에 직접 기반한 환경세는 세금을 줄이는 행동이 곧 배출을 줄이는 행동이 되도록 하여 환경 목표를 정밀하게 겨냥한다. 다만 지속적 측정 비용이 직접 과세의 장애가 되어 왔으나, 감시 기술의 발전으로 적용 범위가 넓어질 전망이다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">장점</div><div class="t">환경 목표에 정밀하게 겨냥 가능.</div></div>
+   <div class="step"><div class="s">작동</div><div class="t">배출↑ → 세금↑(정비례) → 감축 유인 발생.</div></div>
+   <div class="step"><div class="s">핵심 매력</div><div class="t">세금을 줄이는 행동 = 배출을 줄이는 행동.</div></div>
+   <div class="step"><div class="s">한계·전망</div><div class="t">측정 비용이 장애 → 그러나 감시 기술 발전으로 적용 확대.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p5-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p5q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">① 환경세 인상에 대한 기업의 반발</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">② 오염 측정 기술의 구체적 작동 원리</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q1',1)">③ 측정 배출량 기반 환경세의 정밀한 감축 유인과 측정 비용의 한계 및 기술 발전 전망</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">④ 폐기물 처리 비용을 줄이는 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">⑤ 정부 환경 정책의 역사적 변화</button>
+   <div class="exp" id="p5q1-e"><b>정답 ③</b> — 배출 감축과 세금 절감을 일치시키는 장점, 측정 비용의 한계, 기술 발전 전망을 모두 담는다.</div>
+   <button class="reset" onclick="resetQuiz('p5q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p5q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>The great attraction ... is that the actions the polluter can take to reduce tax liability are actions that also ______ emissions.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">① measure</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">② increase</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q2',1)">③ reduce</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">④ hide</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">⑤ report</button>
+   <div class="exp" id="p5q2-e"><b>정답 ③</b> — 세금 부담을 줄이는 행동이 곧 배출을 '줄이는(reduce)' 행동이라는 것이 핵심 매력이다.</div>
+   <button class="reset" onclick="resetQuiz('p5q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p5q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>The great attraction of ①basing the tax on measured emissions ②is that the actions the polluter can take ③to reduce tax liability ④are actions that also ⑤reduces emissions.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">① basing</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">② is</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">③ to reduce</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">④ are</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q3',1)">⑤ reduces</button>
+   <div class="exp" id="p5q3-e"><b>정답 ⑤</b> — 선행사 actions(복수)를 받는 주격 관계대명사절이므로 reduces가 아니라 reduce가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p5q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p5q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">① 측정 배출량 기반 환경세는 환경 목표를 정밀하게 겨냥할 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">② 더 많이 오염시키면 배출 증가에 비례해 세금을 더 낸다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q4',1)">③ 지속적 배출 측정은 비용이 적게 들어 직접 과세를 촉진한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">④ 세금을 줄이는 행동이 곧 배출을 줄이는 행동이다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">⑤ 감시 기술의 발전으로 적용 범위가 넓어질 수 있다</button>
+   <div class="exp" id="p5q4-e"><b>정답 ③</b> — 지속적 측정은 비용이 많이 들어 직접 과세의 큰 장애 요인이 될 수 있다고 했다.</div>
+   <button class="reset" onclick="resetQuiz('p5q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>The main (1)__________ of emission-based taxes is that reducing tax liability also reduces emissions, though continuous (2)__________ can be costly.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p5e1')">모범답안 보기</button>
+   <div class="model" id="p5e1"><span class="ml">모범답안:</span> (1) attraction &nbsp; (2) measurement</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 측정된 배출량에 직접 기반한 환경세의 큰 매력이 무엇인지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p5e2')">모범답안 보기</button>
+   <div class="model" id="p5e2"><span class="ml">모범답안:</span> The great attraction of basing the tax directly on measured emissions is that the actions the polluter can take to reduce tax liability are actions that also reduce emissions.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-6">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-24</div>
+  <h2>예술의 주제와 양식 — 재현적 작품 vs 표현주의, 그리고 미적 태도</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(6,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(6,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(6,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(6,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(6,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(6,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p6-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>There are interesting trade-offs in the relative importance of subject matter (i.e., figure) and style (i.e., background).
+  <span class="snum">2</span>In highly representational paintings, plays, or stories, the focus is on subject matter that resembles everyday life and the role of background style is to facilitate the construction of mental models.
+  <span class="snum">3</span>Feelings of pleasure and uncertainty carry the viewer along to the conclusion of the piece.
+  <span class="snum">4</span>In highly expressionist works, novel stylistic devices work in an inharmonious manner against the subject matter thereby creating a disquieting atmosphere.
+  <span class="snum">5</span>Thus, when the work is less "readable" (or easily interpreted), its departure from conventional forms reminds the viewer or reader that an "aesthetic attitude" is needed to appreciate the whole episode.
+  <span class="snum">6</span>This active involvement provides a basis for depth of aesthetic processing and reflection on the meaning of the work.
+  <span class="snum">7</span>An ability to switch between the "pragmatic attitude" of everyday life and an "aesthetic attitude" is fundamental to a balanced life.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p6-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">There are interesting trade-offs in the relative importance of subject matter (i.e., figure) and style (i.e., background).</span></div>
+   <div class="literal"><span class="sl">There are interesting trade-offs / in the relative importance of subject matter (i.e., figure) and style (i.e., background)</span><span class="kr">흥미로운 상충 관계가 있다 / 주제(즉, 전경)와 양식(즉, 배경)의 상대적 중요성에는.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">There are + 복수명사</span> <span class="ex">▶ There are interesting trade-offs in ~</span></div>
+    <div class="gi"><span class="name">i.e. (즉) / relative importance</span> <span class="ex">▶ subject matter (i.e., figure) / style (i.e., background)</span> <span class="pt">★ trade-off (상충, 절충)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">In highly representational paintings, plays, or stories, the focus is on subject matter that resembles everyday life and the role of background style is to facilitate the construction of mental models.</span></div>
+   <div class="literal"><span class="sl">In highly representational paintings, plays, or stories, / the focus is on subject matter that resembles everyday life / and the role of background style is to facilitate the construction of mental models</span><span class="kr">매우 재현적인 그림, 희곡, 이야기에서는 / 초점이 일상생활을 닮은 주제에 맞춰지며 / 배경 양식의 역할은 정신적 모형의 구성을 돕는 것이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">주격 관계대명사 that (선행사 단수)</span> <span class="ex">▶ subject matter that resembles everyday life</span> <span class="pt">★ 선행사 subject matter 단수 → resembles</span></div>
+    <div class="gi"><span class="name">보어 to부정사 / facilitate</span> <span class="ex">▶ the role ~ is to facilitate the construction of ~</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">Feelings of pleasure and uncertainty carry the viewer along to the conclusion of the piece.</span></div>
+   <div class="literal"><span class="sl">Feelings of pleasure and uncertainty / carry the viewer along to the conclusion of the piece</span><span class="kr">즐거움과 불확실함의 감정이 / 관람자를 작품의 결말까지 끌고 간다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">carry A along to B</span> <span class="ex">▶ carry the viewer along to the conclusion</span></div>
+    <div class="gi"><span class="name">병렬 of pleasure and uncertainty</span> <span class="ex">▶ Feelings of pleasure and uncertainty</span> <span class="pt">★ piece (작품)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">In highly expressionist works, novel stylistic devices work in an inharmonious manner against the subject matter thereby creating a disquieting atmosphere.</span></div>
+   <div class="literal"><span class="sl">In highly expressionist works, / novel stylistic devices work in an inharmonious manner against the subject matter / thereby creating a disquieting atmosphere</span><span class="kr">매우 표현주의적인 작품에서는 / 참신한 양식적 장치가 주제에 맞서 부조화한 방식으로 작동하며 / 그리하여 불안한 분위기를 자아낸다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">in an ~ manner / against</span> <span class="ex">▶ work in an inharmonious manner against ~</span></div>
+    <div class="gi"><span class="name">thereby + 분사구문 (결과)</span> <span class="ex">▶ thereby creating a disquieting atmosphere</span> <span class="pt">★ novel (참신한) / disquieting (불안하게 하는)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Thus, when the work is less "readable" (or easily interpreted), its departure from conventional forms reminds the viewer or reader that an "aesthetic attitude" is needed to appreciate the whole episode.</span></div>
+   <div class="literal"><span class="sl">Thus, when the work is less "readable" (or easily interpreted), / its departure from conventional forms reminds the viewer or reader / that an "aesthetic attitude" is needed to appreciate the whole episode</span><span class="kr">따라서, 작품이 덜 '읽히기'(즉, 쉽게 해석되기) 어려울 때 / 그것이 관습적 형식에서 벗어났다는 점이 관람자나 독자에게 상기시킨다 / 전체 사건을 음미하려면 '미적 태도'가 필요하다는 것을.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">when 부사절 / departure from</span> <span class="ex">▶ when the work is less readable / departure from conventional forms</span></div>
+    <div class="gi"><span class="name">remind A that절 / be needed to V</span> <span class="ex">▶ reminds the viewer that an attitude is needed to appreciate ~</span> <span class="pt">★ aesthetic attitude (미적 태도)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">This active involvement provides a basis for depth of aesthetic processing and reflection on the meaning of the work.</span></div>
+   <div class="literal"><span class="sl">This active involvement provides a basis / for depth of aesthetic processing and reflection on the meaning of the work</span><span class="kr">이러한 능동적 관여는 토대를 제공한다 / 미적 처리의 깊이와 작품 의미에 대한 성찰의.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">provide a basis for + 명사</span> <span class="ex">▶ provides a basis for depth of ~ and reflection on ~</span></div>
+    <div class="gi"><span class="name">reflection on (~에 대한 성찰)</span> <span class="ex">▶ reflection on the meaning of the work</span> <span class="pt">★ active involvement (능동적 관여)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">An ability to switch between the "pragmatic attitude" of everyday life and an "aesthetic attitude" is fundamental to a balanced life.</span></div>
+   <div class="literal"><span class="sl">An ability to switch between the "pragmatic attitude" of everyday life and an "aesthetic attitude" / is fundamental to a balanced life</span><span class="kr">일상생활의 '실용적 태도'와 '미적 태도' 사이를 전환하는 능력은 / 균형 잡힌 삶에 근본적이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">ability to V / switch between A and B</span> <span class="ex">▶ ability to switch between the pragmatic attitude and an aesthetic attitude</span></div>
+    <div class="gi"><span class="name">be fundamental to (~에 근본적이다)</span> <span class="ex">▶ is fundamental to a balanced life</span> <span class="pt">★ pragmatic attitude (실용적 태도)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p6-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">trade-off</span><span class="pos">n.</span><span class="mean">상충, 절충 관계</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">relative</span><span class="pos">adj.</span><span class="mean">상대적인</span><span class="deriv">relate(v.)</span></div>
+   <div class="vrow"><span class="w">subject matter</span><span class="pos">phr.</span><span class="mean">주제, 소재</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">figure</span><span class="pos">n.</span><span class="mean">전경, 형상</span><span class="deriv">↔ background</span></div>
+   <div class="vrow"><span class="w">representational</span><span class="pos">adj.</span><span class="mean">재현적인, 구상적인</span><span class="deriv">represent(v.)</span></div>
+   <div class="vrow"><span class="w">resemble</span><span class="pos">v.</span><span class="mean">닮다, 유사하다</span><span class="deriv">resemblance(n.)</span></div>
+   <div class="vrow"><span class="w">facilitate</span><span class="pos">v.</span><span class="mean">돕다, 촉진하다</span><span class="deriv">facility(n.)</span></div>
+   <div class="vrow"><span class="w">mental model</span><span class="pos">phr.</span><span class="mean">정신적 모형</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">expressionist</span><span class="pos">adj.</span><span class="mean">표현주의적인</span><span class="deriv">expression(n.)</span></div>
+   <div class="vrow"><span class="w">novel</span><span class="pos">adj.</span><span class="mean">참신한, 새로운</span><span class="deriv">novelty(n.)</span></div>
+   <div class="vrow"><span class="w">stylistic device</span><span class="pos">phr.</span><span class="mean">양식적 장치</span><span class="deriv">style(n.)</span></div>
+   <div class="vrow"><span class="w">inharmonious</span><span class="pos">adj.</span><span class="mean">부조화한</span><span class="deriv">↔ harmonious</span></div>
+   <div class="vrow"><span class="w">thereby</span><span class="pos">adv.</span><span class="mean">그리하여, 그것에 의해</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">disquieting</span><span class="pos">adj.</span><span class="mean">불안하게 하는</span><span class="deriv">↔ quiet</span></div>
+   <div class="vrow"><span class="w">atmosphere</span><span class="pos">n.</span><span class="mean">분위기</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">readable</span><span class="pos">adj.</span><span class="mean">읽기 쉬운, 해석 가능한</span><span class="deriv">read(v.)</span></div>
+   <div class="vrow"><span class="w">interpret</span><span class="pos">v.</span><span class="mean">해석하다</span><span class="deriv">interpretation(n.)</span></div>
+   <div class="vrow"><span class="w">departure</span><span class="pos">n.</span><span class="mean">벗어남, 일탈</span><span class="deriv">depart(v.)</span></div>
+   <div class="vrow"><span class="w">conventional</span><span class="pos">adj.</span><span class="mean">관습적인, 전통적인</span><span class="deriv">convention(n.)</span></div>
+   <div class="vrow"><span class="w">aesthetic attitude</span><span class="pos">phr.</span><span class="mean">미적 태도</span><span class="deriv">aesthetic(adj.)</span></div>
+   <div class="vrow"><span class="w">appreciate</span><span class="pos">v.</span><span class="mean">음미하다, 감상하다</span><span class="deriv">appreciation(n.)</span></div>
+   <div class="vrow"><span class="w">involvement</span><span class="pos">n.</span><span class="mean">관여, 참여</span><span class="deriv">involve(v.)</span></div>
+   <div class="vrow"><span class="w">reflection</span><span class="pos">n.</span><span class="mean">성찰; 반사</span><span class="deriv">reflect(v.)</span></div>
+   <div class="vrow"><span class="w">pragmatic attitude</span><span class="pos">phr.</span><span class="mean">실용적 태도</span><span class="deriv">pragmatic(adj.)</span></div>
+   <div class="vrow"><span class="w">switch between</span><span class="pos">phr.</span><span class="mean">~ 사이를 전환하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">fundamental to</span><span class="pos">phr.</span><span class="mean">~에 근본적인</span><span class="deriv">fundament(n.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p6-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">주제(즉, 전경)와 양식(즉, 배경)의 상대적 중요성에는 흥미로운 상충 관계가 있다. 매우 재현적인 그림, 희곡, 이야기에서는 초점이 일상생활을 닮은 주제에 맞춰지며, 배경 양식의 역할은 정신적 모형의 구성을 돕는 것이다. 즐거움과 불확실함의 감정이 관람자를 작품의 결말까지 끌고 간다. 매우 표현주의적인 작품에서는 참신한 양식적 장치가 주제에 맞서 부조화한 방식으로 작동하며, 그리하여 불안한 분위기를 자아낸다. 따라서 작품이 덜 '읽히기'(즉, 쉽게 해석되기) 어려울 때, 그것이 관습적 형식에서 벗어났다는 점은 관람자나 독자에게 전체 사건을 음미하려면 '미적 태도'가 필요하다는 것을 상기시킨다. 이러한 능동적 관여는 미적 처리의 깊이와 작품 의미에 대한 성찰의 토대를 제공한다. 일상생활의 '실용적 태도'와 '미적 태도' 사이를 전환하는 능력은 균형 잡힌 삶에 근본적이다.</div>
+ </div>
+
+ <div class="tab-panel" id="p6-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">예술에서 주제와 양식의 상충, 그리고 균형 잡힌 삶을 위한 실용적·미적 태도 전환의 중요성</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">재현적 작품은 일상을 닮은 주제가 중심이고 양식은 이해를 돕지만, 표현주의 작품은 부조화한 양식으로 불안을 자아내 미적 태도를 요구한다. 이런 능동적 관여가 깊은 성찰의 토대가 되며, 실용적 태도와 미적 태도를 오가는 능력이 균형 잡힌 삶에 근본적이다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">도입</div><div class="t">주제(전경) vs 양식(배경)의 상충 관계.</div></div>
+   <div class="step"><div class="s">재현적</div><div class="t">주제 중심, 양식은 이해를 보조.</div></div>
+   <div class="step"><div class="s">표현주의</div><div class="t">부조화 양식 → 불안 → 미적 태도 요구.</div></div>
+   <div class="step"><div class="s">결론</div><div class="t">능동적 관여 → 성찰 / 두 태도 전환 = 균형 잡힌 삶.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p6-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p6q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">① 재현적 회화 기법의 역사적 발전</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">② 표현주의 화가들의 대표 작품 분석</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q1',1)">③ 예술에서 주제와 양식의 상충 및 균형 잡힌 삶을 위한 미적 태도의 중요성</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">④ 정신적 모형 형성의 인지심리학적 원리</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">⑤ 일상생활에서 실용적 사고의 우월성</button>
+   <div class="exp" id="p6q1-e"><b>정답 ③</b> — 주제·양식의 상충, 표현주의가 요구하는 미적 태도, 두 태도 전환이 균형 잡힌 삶에 근본적이라는 결론을 아우른다.</div>
+   <button class="reset" onclick="resetQuiz('p6q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p6q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>An ability to switch between the "pragmatic attitude" of everyday life and an "______ attitude" is fundamental to a balanced life.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">① economic</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q2',1)">② aesthetic</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">③ scientific</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">④ defensive</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">⑤ practical</button>
+   <div class="exp" id="p6q2-e"><b>정답 ②</b> — 실용적 태도와 대비되어 작품을 음미하는 태도로 본문 전체에서 'aesthetic attitude'가 강조된다.</div>
+   <button class="reset" onclick="resetQuiz('p6q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p6q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>In highly representational works, the focus ①is on subject matter ②that ③resemble everyday life and the role of style ④is ⑤to facilitate the construction of mental models.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">① is</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">② that</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q3',1)">③ resemble</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">④ is</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">⑤ to facilitate</button>
+   <div class="exp" id="p6q3-e"><b>정답 ③</b> — 주격 관계대명사 that의 선행사 subject matter가 단수이므로 resemble이 아니라 resembles가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p6q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p6q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">① 재현적 작품에서는 일상을 닮은 주제가 초점이 된다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">② 표현주의 작품의 부조화한 양식은 불안한 분위기를 만든다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q4',1)">③ 작품이 쉽게 해석될수록 미적 태도가 더 강하게 요구된다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">④ 능동적 관여는 깊은 미적 성찰의 토대가 된다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">⑤ 실용적 태도와 미적 태도의 전환 능력은 균형 잡힌 삶에 근본적이다</button>
+   <div class="exp" id="p6q4-e"><b>정답 ③</b> — 작품이 덜 '읽힐' 때(쉽게 해석되지 않을 때) 미적 태도가 필요하다고 했으므로 반대로 진술되었다.</div>
+   <button class="reset" onclick="resetQuiz('p6q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>While representational art focuses on (1)__________ matter, expressionist art uses a disquieting style to demand an (2)__________ attitude.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p6e1')">모범답안 보기</button>
+   <div class="model" id="p6e1"><span class="ml">모범답안:</span> (1) subject &nbsp; (2) aesthetic</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 균형 잡힌 삶에 근본적인 능력이 무엇인지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p6e2')">모범답안 보기</button>
+   <div class="model" id="p6e2"><span class="ml">모범답안:</span> An ability to switch between the pragmatic attitude of everyday life and an aesthetic attitude is fundamental to a balanced life.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-7">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-25</div>
+  <h2>객관성과 편향 — 편파성을 배제하지 않는 객관성</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(7,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(7,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(7,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(7,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(7,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(7,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p7-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Emotional response to the world is an inherent part of ethics.
+  <span class="snum">2</span>In ethics, appeals to compassion and empathy can and should be part of rational arguments about ethical decisions.
+  <span class="snum">3</span>Moreover, the best practices of objectivity often combine partiality and impartiality.
+  <span class="snum">4</span>In a trial, the partiality of the prosecutor and the defense attorney (and the parties they represent) occurs within a larger impartial context.
+  <span class="snum">5</span>A judge or jury puts partial arguments to the test of objective evidence and to the impartial rules of law.
+  <span class="snum">6</span>Ideally, what is fair and objective emerges during a trial where partialities make their case and are judged by objective norms.
+  <span class="snum">7</span>The norms of objectivity were constructed not because their creators thought most humans could be 'empty' of bias.
+  <span class="snum">8</span>The reverse is true: the norms were constructed because of an acute awareness of human bias, because it is evident.
+  <span class="snum">9</span>Rather than conclude that objectivity is impossible because bias is universal, scientists, journalists, and others concluded the opposite: we biased humans need the discipline of objectivity to reduce the ineliminable presence of bias.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p7-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Emotional response to the world is an inherent part of ethics.</span></div>
+   <div class="literal"><span class="sl">Emotional response to the world / is an inherent part of ethics</span><span class="kr">세계에 대한 정서적 반응은 / 윤리의 본질적인 한 부분이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">inherent part of (~의 본질적 부분)</span> <span class="ex">▶ an inherent part of ethics</span></div>
+    <div class="gi"><span class="name">response to (~에 대한 반응)</span> <span class="ex">▶ Emotional response to the world</span> <span class="pt">★ inherent (본질적인, 내재된)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">In ethics, appeals to compassion and empathy can and should be part of rational arguments about ethical decisions.</span></div>
+   <div class="literal"><span class="sl">In ethics, appeals to compassion and empathy / can and should be part of rational arguments about ethical decisions</span><span class="kr">윤리에서 연민과 공감에 대한 호소는 / 윤리적 결정에 관한 이성적 논증의 일부가 될 수 있고 또 되어야 한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">조동사 병렬 (can and should be)</span> <span class="ex">▶ can and should be part of ~</span></div>
+    <div class="gi"><span class="name">appeals to (~에 대한 호소)</span> <span class="ex">▶ appeals to compassion and empathy</span> <span class="pt">★ rational argument (이성적 논증)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">Moreover, the best practices of objectivity often combine partiality and impartiality.</span></div>
+   <div class="literal"><span class="sl">Moreover, the best practices of objectivity / often combine partiality and impartiality</span><span class="kr">게다가, 객관성의 최선의 관행은 / 흔히 편파성과 불편부당함을 결합한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">combine A and B</span> <span class="ex">▶ combine partiality and impartiality</span></div>
+    <div class="gi"><span class="name">Moreover (게다가) 연결사</span> <span class="ex">▶ Moreover, the best practices ~</span> <span class="pt">★ partiality ↔ impartiality</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">In a trial, the partiality of the prosecutor and the defense attorney (and the parties they represent) occurs within a larger impartial context.</span></div>
+   <div class="literal"><span class="sl">In a trial, the partiality of the prosecutor and the defense attorney (and the parties they represent) / occurs within a larger impartial context</span><span class="kr">재판에서, 검사와 변호인(그리고 그들이 대변하는 당사자들)의 편파성은 / 더 큰 불편부당한 맥락 안에서 일어난다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">목적격 관계대명사 생략</span> <span class="ex">▶ the parties (that) they represent</span></div>
+    <div class="gi"><span class="name">주어-동사 수일치 (the partiality ~ occurs)</span> <span class="ex">▶ the partiality ~ occurs within ~</span> <span class="pt">★ within a larger context (더 큰 맥락 안에서)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">A judge or jury puts partial arguments to the test of objective evidence and to the impartial rules of law.</span></div>
+   <div class="literal"><span class="sl">A judge or jury puts partial arguments / to the test of objective evidence and to the impartial rules of law</span><span class="kr">판사나 배심원단은 편파적 주장을 검증한다 / 객관적 증거와 불편부당한 법 규칙이라는 기준에.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">put A to the test of B</span> <span class="ex">▶ puts partial arguments to the test of ~</span></div>
+    <div class="gi"><span class="name">A or B 주어 → 단수 puts</span> <span class="ex">▶ A judge or jury puts ~</span> <span class="pt">★ objective evidence (객관적 증거)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Ideally, what is fair and objective emerges during a trial where partialities make their case and are judged by objective norms.</span></div>
+   <div class="literal"><span class="sl">Ideally, what is fair and objective emerges during a trial / where partialities make their case and are judged by objective norms</span><span class="kr">이상적으로, 공정하고 객관적인 것은 재판 과정에서 드러난다 / 그 재판에서 편파적 주장들이 자기 입장을 펼치고 객관적 규범에 의해 판단된다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">관계대명사 what 주어 → 단수 emerges</span> <span class="ex">▶ what is fair and objective emerges</span> <span class="pt">★ what절은 단수 취급</span></div>
+    <div class="gi"><span class="name">관계부사 where / make one's case / 수동</span> <span class="ex">▶ a trial where partialities make their case and are judged ~</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">The norms of objectivity were constructed not because their creators thought most humans could be 'empty' of bias.</span></div>
+   <div class="literal"><span class="sl">The norms of objectivity were constructed / not because their creators thought most humans could be 'empty' of bias</span><span class="kr">객관성의 규범은 만들어진 것이 아니다 / 그 창안자들이 대부분의 인간이 편향에서 '비어 있을' 수 있다고 생각했기 때문에.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">수동태 were constructed / not because</span> <span class="ex">▶ were constructed not because ~</span></div>
+    <div class="gi"><span class="name">be empty of (~이 비어 있다)</span> <span class="ex">▶ could be 'empty' of bias</span> <span class="pt">★ norm (규범)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">8</span><span class="etext">The reverse is true: the norms were constructed because of an acute awareness of human bias, because it is evident.</span></div>
+   <div class="literal"><span class="sl">The reverse is true: / the norms were constructed because of an acute awareness of human bias, / because it is evident</span><span class="kr">그 반대가 사실이다 / 즉, 그 규범은 인간 편향에 대한 예리한 인식 때문에 만들어졌다 / 편향이 명백하기 때문에.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">because of + 명사 / because + 절</span> <span class="ex">▶ because of an acute awareness ~ , because it is evident</span></div>
+    <div class="gi"><span class="name">The reverse is true (그 반대가 사실)</span> <span class="ex">▶ The reverse is true: ~</span> <span class="pt">★ acute awareness (예리한 인식)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">9</span><span class="etext">Rather than conclude that objectivity is impossible because bias is universal, scientists, journalists, and others concluded the opposite: we biased humans need the discipline of objectivity to reduce the ineliminable presence of bias.</span></div>
+   <div class="literal"><span class="sl">Rather than conclude that objectivity is impossible because bias is universal, / scientists, journalists, and others concluded the opposite: / we biased humans need the discipline of objectivity to reduce the ineliminable presence of bias</span><span class="kr">편향이 보편적이므로 객관성이 불가능하다고 결론짓기보다 / 과학자, 언론인, 그 외 사람들은 정반대로 결론지었다 / 즉, 편향된 우리 인간은 제거할 수 없는 편향의 존재를 줄이기 위해 객관성의 규율이 필요하다고.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Rather than + 동사원형 / conclude that절</span> <span class="ex">▶ Rather than conclude that ~ , they concluded ~</span></div>
+    <div class="gi"><span class="name">discipline of / to reduce (목적)</span> <span class="ex">▶ need the discipline of objectivity to reduce ~</span> <span class="pt">★ ineliminable (제거할 수 없는)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p7-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">emotional response</span><span class="pos">phr.</span><span class="mean">정서적 반응</span><span class="deriv">emotion(n.)</span></div>
+   <div class="vrow"><span class="w">inherent</span><span class="pos">adj.</span><span class="mean">본질적인, 내재된</span><span class="deriv">inherently(adv.)</span></div>
+   <div class="vrow"><span class="w">ethics</span><span class="pos">n.</span><span class="mean">윤리(학)</span><span class="deriv">ethical(adj.)</span></div>
+   <div class="vrow"><span class="w">appeal to</span><span class="pos">phr.</span><span class="mean">~에 호소함</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">compassion</span><span class="pos">n.</span><span class="mean">연민, 동정</span><span class="deriv">compassionate(adj.)</span></div>
+   <div class="vrow"><span class="w">empathy</span><span class="pos">n.</span><span class="mean">공감</span><span class="deriv">empathize(v.)</span></div>
+   <div class="vrow"><span class="w">rational</span><span class="pos">adj.</span><span class="mean">이성적인, 합리적인</span><span class="deriv">reason(n.)</span></div>
+   <div class="vrow"><span class="w">objectivity</span><span class="pos">n.</span><span class="mean">객관성</span><span class="deriv">objective(adj.)</span></div>
+   <div class="vrow"><span class="w">partiality</span><span class="pos">n.</span><span class="mean">편파성, 편애</span><span class="deriv">partial(adj.)</span></div>
+   <div class="vrow"><span class="w">impartiality</span><span class="pos">n.</span><span class="mean">불편부당함, 공정성</span><span class="deriv">impartial(adj.)</span></div>
+   <div class="vrow"><span class="w">trial</span><span class="pos">n.</span><span class="mean">재판</span><span class="deriv">try(v.)</span></div>
+   <div class="vrow"><span class="w">prosecutor</span><span class="pos">n.</span><span class="mean">검사</span><span class="deriv">prosecute(v.)</span></div>
+   <div class="vrow"><span class="w">defense attorney</span><span class="pos">phr.</span><span class="mean">변호인</span><span class="deriv">defend(v.)</span></div>
+   <div class="vrow"><span class="w">party</span><span class="pos">n.</span><span class="mean">당사자; 정당</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">represent</span><span class="pos">v.</span><span class="mean">대변하다, 대표하다</span><span class="deriv">representation(n.)</span></div>
+   <div class="vrow"><span class="w">jury</span><span class="pos">n.</span><span class="mean">배심원단</span><span class="deriv">juror(n.)</span></div>
+   <div class="vrow"><span class="w">put to the test</span><span class="pos">phr.</span><span class="mean">검증하다, 시험하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">evidence</span><span class="pos">n.</span><span class="mean">증거</span><span class="deriv">evident(adj.)</span></div>
+   <div class="vrow"><span class="w">emerge</span><span class="pos">v.</span><span class="mean">드러나다, 나타나다</span><span class="deriv">emergence(n.)</span></div>
+   <div class="vrow"><span class="w">norm</span><span class="pos">n.</span><span class="mean">규범, 기준</span><span class="deriv">normative(adj.)</span></div>
+   <div class="vrow"><span class="w">make one's case</span><span class="pos">phr.</span><span class="mean">자기 입장을 주장하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">construct</span><span class="pos">v.</span><span class="mean">구성하다, 만들다</span><span class="deriv">construction(n.)</span></div>
+   <div class="vrow"><span class="w">empty of</span><span class="pos">phr.</span><span class="mean">~이 없는, 비어 있는</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">bias</span><span class="pos">n.</span><span class="mean">편향, 편견</span><span class="deriv">biased(adj.)</span></div>
+   <div class="vrow"><span class="w">acute</span><span class="pos">adj.</span><span class="mean">예리한, 날카로운</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">awareness</span><span class="pos">n.</span><span class="mean">인식, 자각</span><span class="deriv">aware(adj.)</span></div>
+   <div class="vrow"><span class="w">evident</span><span class="pos">adj.</span><span class="mean">명백한</span><span class="deriv">evidence(n.)</span></div>
+   <div class="vrow"><span class="w">universal</span><span class="pos">adj.</span><span class="mean">보편적인</span><span class="deriv">universe(n.)</span></div>
+   <div class="vrow"><span class="w">discipline</span><span class="pos">n.</span><span class="mean">규율, 훈련</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">ineliminable</span><span class="pos">adj.</span><span class="mean">제거할 수 없는</span><span class="deriv">eliminate(v.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p7-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">세계에 대한 정서적 반응은 윤리의 본질적인 한 부분이다. 윤리에서 연민과 공감에 대한 호소는 윤리적 결정에 관한 이성적 논증의 일부가 될 수 있고 또 되어야 한다. 게다가, 객관성의 최선의 관행은 흔히 편파성과 불편부당함을 결합한다. 재판에서 검사와 변호인(그리고 그들이 대변하는 당사자들)의 편파성은 더 큰 불편부당한 맥락 안에서 일어난다. 판사나 배심원단은 편파적 주장을 객관적 증거와 불편부당한 법 규칙이라는 기준에 비추어 검증한다. 이상적으로, 공정하고 객관적인 것은 편파적 주장들이 자기 입장을 펼치고 객관적 규범에 의해 판단되는 재판 과정에서 드러난다. 객관성의 규범은 그 창안자들이 대부분의 인간이 편향에서 '비어 있을' 수 있다고 생각했기 때문에 만들어진 것이 아니다. 그 반대가 사실이다. 즉, 그 규범은 편향이 명백하기에 인간 편향에 대한 예리한 인식 때문에 만들어졌다. 편향이 보편적이므로 객관성이 불가능하다고 결론짓기보다, 과학자, 언론인, 그 외 사람들은 정반대로 결론지었다. 즉, 편향된 우리 인간은 제거할 수 없는 편향의 존재를 줄이기 위해 객관성의 규율이 필요하다는 것이다.</div>
+ </div>
+
+ <div class="tab-panel" id="p7-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">편파성과 감정을 배제하지 않는 객관성, 그리고 편향이 보편적이기에 오히려 필요한 객관성의 규율</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">객관성은 감정·편파성을 제거하는 것이 아니라, 재판처럼 편파적 주장들이 객관적 규범에 의해 판단되는 과정에서 드러난다. 객관성의 규범은 인간에게 편향이 없어서가 아니라, 편향이 보편적이고 명백하기에 그것을 줄이기 위해 만들어졌다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">전제</div><div class="t">감정·공감은 윤리·이성적 논증의 일부.</div></div>
+   <div class="step"><div class="s">주장</div><div class="t">객관성 = 편파성 + 불편부당함의 결합(재판 예시).</div></div>
+   <div class="step"><div class="s">반전</div><div class="t">규범은 편향이 '없어서' 만든 게 아님.</div></div>
+   <div class="step"><div class="s">결론</div><div class="t">편향이 보편·명백 → 그것을 줄이려 객관성의 규율 필요.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p7-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p7q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">① 재판 제도의 역사적 기원과 발전</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">② 윤리적 결정에서 감정을 완전히 배제할 필요성</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q1',1)">③ 편파성·감정을 배제하지 않으며 편향이 보편적이기에 필요한 객관성의 규율</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">④ 과학자와 언론인의 직업윤리 차이</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">⑤ 연민과 공감이 이성보다 우월한 이유</button>
+   <div class="exp" id="p7q1-e"><b>정답 ③</b> — 객관성이 편파성과 불편부당함을 결합하며, 편향이 보편적이기에 그것을 줄이려 규율이 필요하다는 흐름을 담는다.</div>
+   <button class="reset" onclick="resetQuiz('p7q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p7q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>We biased humans need the discipline of objectivity to ______ the ineliminable presence of bias.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">① celebrate</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q2',1)">② reduce</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">③ ignore</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">④ create</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">⑤ measure</button>
+   <div class="exp" id="p7q2-e"><b>정답 ②</b> — 편향을 완전히 없앨 수는 없으므로 그 존재를 '줄이기(reduce)' 위해 객관성의 규율이 필요하다.</div>
+   <button class="reset" onclick="resetQuiz('p7q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p7q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Ideally, ①what is fair and objective ②emerge during a trial ③where partialities ④make their case and ⑤are judged by objective norms.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">① what</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q3',1)">② emerge</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">③ where</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">④ make</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">⑤ are judged</button>
+   <div class="exp" id="p7q3-e"><b>정답 ②</b> — 주어가 관계대명사 what절(단수 취급)이므로 emerge가 아니라 emerges가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p7q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p7q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">① 연민과 공감은 윤리적 논증의 일부가 될 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">② 재판에서 편파적 주장은 더 큰 불편부당한 맥락 속에서 다뤄진다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q4',1)">③ 객관성의 규범은 인간이 편향에서 자유롭다는 믿음에서 만들어졌다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">④ 객관성의 최선의 관행은 편파성과 불편부당함을 결합한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">⑤ 편향이 보편적이기에 오히려 객관성의 규율이 필요하다</button>
+   <div class="exp" id="p7q4-e"><b>정답 ③</b> — 규범은 인간이 편향에서 '비어 있을' 수 있다고 봐서가 아니라, 그 반대로 편향에 대한 예리한 인식 때문에 만들어졌다.</div>
+   <button class="reset" onclick="resetQuiz('p7q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>The norms of objectivity were created because of an acute (1)__________ of human bias, so biased humans need the (2)__________ of objectivity to reduce it.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p7e1')">모범답안 보기</button>
+   <div class="model" id="p7e1"><span class="ml">모범답안:</span> (1) awareness &nbsp; (2) discipline</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 객관성의 규범이 만들어진 이유를 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p7e2')">모범답안 보기</button>
+   <div class="model" id="p7e2"><span class="ml">모범답안:</span> The norms of objectivity were constructed because of an acute awareness of human bias, so that biased humans could reduce the ineliminable presence of bias.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-8">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-26</div>
+  <h2>고양이의 야간 시력 — 야간 적응의 대가와 촉각 보완</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(8,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(8,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(8,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(8,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(8,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(8,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p8-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>The fact that cats' eyes glow in the dark is part of their enhanced light-gathering efficiency; there is a reflective layer behind the retina, so light can hit the retina when it enters the eye, or when it is reflected from behind the retina.
+  <span class="snum">2</span>Light that manages to miss the retina exits the eye and creates that ghostly glow.
+  <span class="snum">3</span>When cats' light-gathering ability is combined with the very large population of rods in their eyes, the result is a predator that can see exceptionally well in the dark.
+  <span class="snum">4</span>Cats 'pay' for this nighttime accuracy with less accurate daytime vision and an inability to focus on close objects.
+  <span class="snum">5</span>This may seem counterproductive; what is the point of seeing a mouse in the dark if, in that final, close moment, the cat can't focus on it?
+  <span class="snum">6</span>Tactile information comes into play at this time; cats can move their whiskers forward and use them to get information about objects within the grasp of their jaws.
+  <span class="snum">7</span>So the next time you see a cat seeming to nap in the bright sunlight, eyes half-closed, remember that it may simply be shielding its retina from a surplus of light.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p8-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">The fact that cats' eyes glow in the dark is part of their enhanced light-gathering efficiency; there is a reflective layer behind the retina, so light can hit the retina when it enters the eye, or when it is reflected from behind the retina.</span></div>
+   <div class="literal"><span class="sl">The fact that cats' eyes glow in the dark / is part of their enhanced light-gathering efficiency; / there is a reflective layer behind the retina, / so light can hit the retina when it enters the eye, or when it is reflected from behind the retina</span><span class="kr">고양이의 눈이 어둠 속에서 빛나는 사실은 / 그들의 향상된 집광 효율의 일부이다 / 망막 뒤에 반사층이 있어서 / 빛이 눈에 들어올 때, 또는 망막 뒤에서 반사될 때 망막에 닿을 수 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">동격 that절 (The fact that ~)</span> <span class="ex">▶ The fact that cats' eyes glow ~ is part of ~</span></div>
+    <div class="gi"><span class="name">there is / so(결과) / when 부사절 수동</span> <span class="ex">▶ there is a reflective layer ~ so light can hit ~ when it is reflected</span> <span class="pt">★ reflective layer (반사층)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Light that manages to miss the retina exits the eye and creates that ghostly glow.</span></div>
+   <div class="literal"><span class="sl">Light that manages to miss the retina / exits the eye and creates that ghostly glow</span><span class="kr">망막을 빗나가는 데 성공한 빛은 / 눈을 빠져나가 그 유령 같은 빛을 만든다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">주격 관계대명사 that (선행사 Light 단수)</span> <span class="ex">▶ Light that manages to miss ~</span> <span class="pt">★ exits, creates (단수 동사)</span></div>
+    <div class="gi"><span class="name">manage to V / 동사 병렬 (exits and creates)</span> <span class="ex">▶ manages to miss ~ / exits ~ and creates ~</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">When cats' light-gathering ability is combined with the very large population of rods in their eyes, the result is a predator that can see exceptionally well in the dark.</span></div>
+   <div class="literal"><span class="sl">When cats' light-gathering ability is combined with the very large population of rods in their eyes, / the result is a predator that can see exceptionally well in the dark</span><span class="kr">고양이의 집광 능력이 눈 속의 매우 많은 간상체와 결합되면 / 그 결과는 어둠 속에서 매우 잘 볼 수 있는 포식자이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">When + 수동 / be combined with</span> <span class="ex">▶ When ~ ability is combined with ~</span></div>
+    <div class="gi"><span class="name">주격 관계대명사 that</span> <span class="ex">▶ a predator that can see exceptionally well</span> <span class="pt">★ exceptionally (예외적으로, 매우)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">Cats 'pay' for this nighttime accuracy with less accurate daytime vision and an inability to focus on close objects.</span></div>
+   <div class="literal"><span class="sl">Cats 'pay' for this nighttime accuracy / with less accurate daytime vision and an inability to focus on close objects</span><span class="kr">고양이는 이 야간의 정확성에 대한 '대가를 치른다' / 덜 정확한 주간 시력과 가까운 물체에 초점을 맞추지 못하는 무능력으로.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">pay for A with B</span> <span class="ex">▶ pay for this accuracy with less accurate vision ~</span></div>
+    <div class="gi"><span class="name">inability to V / focus on</span> <span class="ex">▶ an inability to focus on close objects</span> <span class="pt">★ 야간 시력의 '대가'</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">This may seem counterproductive; what is the point of seeing a mouse in the dark if, in that final, close moment, the cat can't focus on it?</span></div>
+   <div class="literal"><span class="sl">This may seem counterproductive; / what is the point of seeing a mouse in the dark / if, in that final, close moment, the cat can't focus on it?</span><span class="kr">이것은 역효과를 낳는 것처럼 보일 수 있다 / 어둠 속에서 쥐를 보는 것이 무슨 소용인가 / 만약 그 마지막 가까운 순간에 고양이가 그것에 초점을 맞출 수 없다면?</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">may seem + 형용사</span> <span class="ex">▶ This may seem counterproductive</span></div>
+    <div class="gi"><span class="name">the point of + 동명사 / if 조건절</span> <span class="ex">▶ what is the point of seeing ~ if ~ can't focus</span> <span class="pt">★ counterproductive (역효과의)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Tactile information comes into play at this time; cats can move their whiskers forward and use them to get information about objects within the grasp of their jaws.</span></div>
+   <div class="literal"><span class="sl">Tactile information comes into play at this time; / cats can move their whiskers forward and use them / to get information about objects within the grasp of their jaws</span><span class="kr">이때 촉각 정보가 작용하기 시작한다 / 고양이는 수염을 앞으로 움직여 그것을 사용할 수 있다 / 턱이 닿는 범위 안의 물체에 관한 정보를 얻기 위해.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">come into play (작용하기 시작하다)</span> <span class="ex">▶ Tactile information comes into play</span></div>
+    <div class="gi"><span class="name">동사 병렬 / to부정사(목적)</span> <span class="ex">▶ move ~ and use ~ to get information ~</span> <span class="pt">★ within the grasp of (~이 닿는 범위 안)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">So the next time you see a cat seeming to nap in the bright sunlight, eyes half-closed, remember that it may simply be shielding its retina from a surplus of light.</span></div>
+   <div class="literal"><span class="sl">So the next time you see a cat seeming to nap in the bright sunlight, / eyes half-closed, / remember that it may simply be shielding its retina from a surplus of light</span><span class="kr">그러니 다음에 밝은 햇빛 속에서 고양이가 낮잠 자는 것처럼 보이는 것을 볼 때 / 눈을 반쯤 감은 채로 / 그것이 단지 과도한 빛으로부터 망막을 보호하고 있는 것일 수 있음을 기억하라.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">the next time(접속사적) / seem to V</span> <span class="ex">▶ the next time you see a cat seeming to nap</span></div>
+    <div class="gi"><span class="name">독립분사구문 / 명령문 remember that / shield A from B</span> <span class="ex">▶ eyes half-closed, remember that it may be shielding ~ from ~</span> <span class="pt">★ surplus of light (과도한 빛)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p8-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">glow</span><span class="pos">v.</span><span class="mean">빛나다, 발광하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">enhanced</span><span class="pos">adj.</span><span class="mean">향상된</span><span class="deriv">enhance(v.)</span></div>
+   <div class="vrow"><span class="w">light-gathering</span><span class="pos">adj.</span><span class="mean">집광의, 빛을 모으는</span><span class="deriv">gather(v.)</span></div>
+   <div class="vrow"><span class="w">efficiency</span><span class="pos">n.</span><span class="mean">효율(성)</span><span class="deriv">efficient(adj.)</span></div>
+   <div class="vrow"><span class="w">reflective layer</span><span class="pos">phr.</span><span class="mean">반사층</span><span class="deriv">reflect(v.)</span></div>
+   <div class="vrow"><span class="w">retina</span><span class="pos">n.</span><span class="mean">망막</span><span class="deriv">retinal(adj.)</span></div>
+   <div class="vrow"><span class="w">manage to</span><span class="pos">phr.</span><span class="mean">~하는 데 성공하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">exit</span><span class="pos">v.</span><span class="mean">빠져나가다</span><span class="deriv">↔ enter</span></div>
+   <div class="vrow"><span class="w">ghostly</span><span class="pos">adj.</span><span class="mean">유령 같은</span><span class="deriv">ghost(n.)</span></div>
+   <div class="vrow"><span class="w">be combined with</span><span class="pos">phr.</span><span class="mean">~과 결합되다</span><span class="deriv">combine(v.)</span></div>
+   <div class="vrow"><span class="w">population</span><span class="pos">n.</span><span class="mean">(개체) 수, 집단</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">rod</span><span class="pos">n.</span><span class="mean">간상체(막대세포)</span><span class="deriv">↔ cone</span></div>
+   <div class="vrow"><span class="w">predator</span><span class="pos">n.</span><span class="mean">포식자</span><span class="deriv">prey(n.)</span></div>
+   <div class="vrow"><span class="w">exceptionally</span><span class="pos">adv.</span><span class="mean">예외적으로, 매우</span><span class="deriv">exceptional(adj.)</span></div>
+   <div class="vrow"><span class="w">accuracy</span><span class="pos">n.</span><span class="mean">정확성</span><span class="deriv">accurate(adj.)</span></div>
+   <div class="vrow"><span class="w">inability</span><span class="pos">n.</span><span class="mean">무능력, ~하지 못함</span><span class="deriv">↔ ability</span></div>
+   <div class="vrow"><span class="w">focus on</span><span class="pos">phr.</span><span class="mean">~에 초점을 맞추다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">counterproductive</span><span class="pos">adj.</span><span class="mean">역효과를 낳는</span><span class="deriv">productive(adj.)</span></div>
+   <div class="vrow"><span class="w">the point of</span><span class="pos">phr.</span><span class="mean">~의 요점, 소용</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">tactile</span><span class="pos">adj.</span><span class="mean">촉각의</span><span class="deriv">touch(n.)</span></div>
+   <div class="vrow"><span class="w">come into play</span><span class="pos">phr.</span><span class="mean">작용하기 시작하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">whisker</span><span class="pos">n.</span><span class="mean">(고양이 등의) 수염</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">grasp</span><span class="pos">n.</span><span class="mean">닿는 범위; 움켜쥠</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">jaw</span><span class="pos">n.</span><span class="mean">턱</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">nap</span><span class="pos">v.</span><span class="mean">낮잠 자다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">half-closed</span><span class="pos">adj.</span><span class="mean">반쯤 감은</span><span class="deriv">close(v.)</span></div>
+   <div class="vrow"><span class="w">shield A from B</span><span class="pos">phr.</span><span class="mean">B로부터 A를 보호하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">surplus</span><span class="pos">n.</span><span class="mean">과잉, 잉여</span><span class="deriv">↔ shortage</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p8-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">고양이의 눈이 어둠 속에서 빛나는 사실은 그들의 향상된 집광 효율의 일부이다. 망막 뒤에 반사층이 있어서, 빛이 눈에 들어올 때, 또는 망막 뒤에서 반사될 때 망막에 닿을 수 있다. 망막을 빗나가는 데 성공한 빛은 눈을 빠져나가 그 유령 같은 빛을 만든다. 고양이의 집광 능력이 눈 속의 매우 많은 간상체와 결합되면, 그 결과는 어둠 속에서 매우 잘 볼 수 있는 포식자이다. 고양이는 이 야간의 정확성에 대해, 덜 정확한 주간 시력과 가까운 물체에 초점을 맞추지 못하는 무능력으로 '대가를 치른다'. 이것은 역효과처럼 보일 수 있다. 만약 그 마지막 가까운 순간에 고양이가 쥐에 초점을 맞출 수 없다면, 어둠 속에서 쥐를 보는 것이 무슨 소용인가? 이때 촉각 정보가 작용하기 시작한다. 고양이는 수염을 앞으로 움직여, 턱이 닿는 범위 안의 물체에 관한 정보를 얻기 위해 그것을 사용할 수 있다. 그러니 다음에 밝은 햇빛 속에서 눈을 반쯤 감은 채 낮잠 자는 것처럼 보이는 고양이를 보거든, 그것이 단지 과도한 빛으로부터 망막을 보호하고 있는 것일 수 있음을 기억하라.</div>
+ </div>
+
+ <div class="tab-panel" id="p8-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">고양이 눈의 야간 시력 적응과 그 대가, 그리고 촉각에 의한 보완</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">고양이는 망막 뒤 반사층과 많은 간상체 덕분에 어둠 속에서 매우 잘 보지만, 그 대가로 주간 시력과 근접 초점 능력이 떨어진다. 가까운 순간에는 수염의 촉각 정보로 이를 보완하며, 밝을 때 눈을 가늘게 뜨는 것은 망막을 보호하기 위함이다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">현상</div><div class="t">눈이 빛남 = 망막 뒤 반사층 + 집광 효율.</div></div>
+   <div class="step"><div class="s">원리</div><div class="t">반사층 + 많은 간상체 → 야간 시력 우수.</div></div>
+   <div class="step"><div class="s">대가</div><div class="t">주간 시력·근접 초점 저하.</div></div>
+   <div class="step"><div class="s">보완</div><div class="t">수염 촉각으로 근접 정보 / 눈 가늘게 = 망막 보호.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p8-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p8q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">① 고양이가 야행성이 된 진화적 이유</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">② 고양이와 다른 포식자의 시력 비교</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q1',1)">③ 고양이 눈의 야간 시력 적응과 그 대가, 촉각에 의한 보완</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">④ 고양이 수염의 다양한 기능</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">⑤ 망막의 구조와 빛의 반사 원리</button>
+   <div class="exp" id="p8q1-e"><b>정답 ③</b> — 야간 시력의 원리, 주간·근접 시력의 대가, 수염 촉각 보완을 모두 아우른다.</div>
+   <button class="reset" onclick="resetQuiz('p8q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p8q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>Cats 'pay' for this nighttime accuracy with less accurate daytime vision and an ______ to focus on close objects.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">① ability</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q2',1)">② inability</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">③ eagerness</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">④ instruction</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">⑤ permission</button>
+   <div class="exp" id="p8q2-e"><b>정답 ②</b> — 야간 시력의 대가로 가까운 물체에 초점을 맞추지 '못함(inability)'을 치른다.</div>
+   <button class="reset" onclick="resetQuiz('p8q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p8q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Light ①that ②manages to miss the retina ③exit the eye ④and ⑤creates that ghostly glow.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">① that</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">② manages</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q3',1)">③ exit</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">④ and</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">⑤ creates</button>
+   <div class="exp" id="p8q3-e"><b>정답 ③</b> — 주어 Light(단수)에 대한 동사이고 creates와 병렬이므로 exit이 아니라 exits가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p8q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p8q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">① 망막 뒤 반사층은 집광 효율을 높인다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">② 많은 간상체 덕분에 어둠 속에서 매우 잘 본다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q4',1)">③ 야간 시력 덕분에 주간 시력과 근접 초점도 뛰어나다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">④ 가까운 순간에는 수염의 촉각 정보가 작용한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">⑤ 밝은 빛에서 눈을 가늘게 뜨는 것은 망막을 보호하기 위함일 수 있다</button>
+   <div class="exp" id="p8q4-e"><b>정답 ③</b> — 야간 시력의 '대가'로 주간 시력과 근접 초점 능력은 오히려 떨어진다고 했다.</div>
+   <button class="reset" onclick="resetQuiz('p8q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>A reflective layer and many (1)__________ give cats excellent night vision, while they make up for poor close focus by relying on their (2)__________ for close information.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p8e1')">모범답안 보기</button>
+   <div class="model" id="p8e1"><span class="ml">모범답안:</span> (1) rods &nbsp; (2) whiskers</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 고양이가 야간 시력을 위해 치르는 '대가'가 무엇인지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p8e2')">모범답안 보기</button>
+   <div class="model" id="p8e2"><span class="ml">모범답안:</span> Cats pay for their nighttime accuracy with less accurate daytime vision and an inability to focus on close objects.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-9">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-27</div>
+  <h2>보험과 실시간 데이터 — 집단 분류에서 개인 행동 기반 요율로</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(9,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(9,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(9,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(9,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(9,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(9,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p9-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Insurance companies are expected to err on the safe side.
+  <span class="snum">2</span>They calculate risks thoroughly, carefully picking and choosing the customers they insure.
+  <span class="snum">3</span>They are boring because their role in the economy is to shield everyone and everything from disastrous loss.
+  <span class="snum">4</span>Unlike manufacturing, nothing truly revolutionary ever happens in the insurance industry.
+  <span class="snum">5</span>For centuries, insurers have charged higher premiums to people in "high-risk categories" such as smokers, male drivers under the age of thirty, and extreme-sports enthusiasts.
+  <span class="snum">6</span>This type of classification frequently results in biases and outright discrimination against disadvantaged groups.
+  <span class="snum">7</span>But in the future, real-time data collection will enable insurance companies to charge pay-as-you-drive rates depending on people's actual behavior on the road, as opposed to generalized stereotypes of certain "at-risk" groups.
+  <span class="snum">8</span>Bad or high-risk individual drivers will end up paying more for insurance, regardless of whether they are men or women, young or old.
+  <span class="snum">9</span>The Big Brother connotations are threatening, but many people might agree to the real-time monitoring of their driving behavior if it means lower rates.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p9-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Insurance companies are expected to err on the safe side.</span></div>
+   <div class="literal"><span class="sl">Insurance companies / are expected to err on the safe side</span><span class="kr">보험 회사는 / 안전한 쪽으로 실수하기를(신중하기를) 기대받는다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">수동태 be expected to V</span> <span class="ex">▶ are expected to err ~</span></div>
+    <div class="gi"><span class="name">err on the safe side (신중을 기하다)</span> <span class="ex">▶ err on the safe side</span> <span class="pt">★ 위험을 회피하는 보수적 태도</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">They calculate risks thoroughly, carefully picking and choosing the customers they insure.</span></div>
+   <div class="literal"><span class="sl">They calculate risks thoroughly, / carefully picking and choosing the customers they insure</span><span class="kr">그들은 위험을 철저히 계산하며 / 자신들이 보험을 들어 줄 고객을 신중하게 골라낸다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">분사구문 (picking and choosing)</span> <span class="ex">▶ ~ , carefully picking and choosing ~</span></div>
+    <div class="gi"><span class="name">목적격 관계대명사 생략</span> <span class="ex">▶ the customers (that) they insure</span> <span class="pt">★ thoroughly (철저히)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">They are boring because their role in the economy is to shield everyone and everything from disastrous loss.</span></div>
+   <div class="literal"><span class="sl">They are boring / because their role in the economy is to shield everyone and everything from disastrous loss</span><span class="kr">그들은 지루하다 / 왜냐하면 경제에서 그들의 역할은 모든 사람과 모든 것을 재앙적 손실로부터 보호하는 것이기 때문이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">because 부사절 / 보어 to부정사</span> <span class="ex">▶ because their role is to shield ~</span></div>
+    <div class="gi"><span class="name">shield A from B</span> <span class="ex">▶ shield everyone and everything from disastrous loss</span> <span class="pt">★ disastrous (재앙적인)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">Unlike manufacturing, nothing truly revolutionary ever happens in the insurance industry.</span></div>
+   <div class="literal"><span class="sl">Unlike manufacturing, / nothing truly revolutionary ever happens in the insurance industry</span><span class="kr">제조업과 달리 / 보험 산업에서는 진정으로 혁명적인 일이 결코 일어나지 않는다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Unlike + 명사 (~와 달리)</span> <span class="ex">▶ Unlike manufacturing, ~</span></div>
+    <div class="gi"><span class="name">nothing ~ ever (결코 ~않다) / 형용사 후치</span> <span class="ex">▶ nothing truly revolutionary ever happens</span> <span class="pt">★ revolutionary (혁명적인)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">For centuries, insurers have charged higher premiums to people in "high-risk categories" such as smokers, male drivers under the age of thirty, and extreme-sports enthusiasts.</span></div>
+   <div class="literal"><span class="sl">For centuries, insurers have charged higher premiums to people in "high-risk categories" / such as smokers, male drivers under the age of thirty, and extreme-sports enthusiasts</span><span class="kr">수 세기 동안, 보험사들은 '고위험 범주'에 속한 사람들에게 더 높은 보험료를 부과해 왔다 / 흡연자, 30세 미만의 남성 운전자, 익스트림 스포츠 애호가 같은.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">For centuries + 현재완료 (have charged)</span> <span class="ex">▶ For centuries, insurers have charged ~</span></div>
+    <div class="gi"><span class="name">charge A to B / such as / under the age of</span> <span class="ex">▶ charged higher premiums to people ~ such as ~</span> <span class="pt">★ premium (보험료)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">This type of classification frequently results in biases and outright discrimination against disadvantaged groups.</span></div>
+   <div class="literal"><span class="sl">This type of classification / frequently results in biases and outright discrimination against disadvantaged groups</span><span class="kr">이런 유형의 분류는 / 흔히 편향과 불리한 집단에 대한 노골적 차별을 초래한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">주어 This type ~ (단수) → results</span> <span class="ex">▶ This type of classification ~ results in ~</span> <span class="pt">★ 주어 핵심은 type (단수)</span></div>
+    <div class="gi"><span class="name">result in / discrimination against</span> <span class="ex">▶ results in ~ discrimination against disadvantaged groups</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">But in the future, real-time data collection will enable insurance companies to charge pay-as-you-drive rates depending on people's actual behavior on the road, as opposed to generalized stereotypes of certain "at-risk" groups.</span></div>
+   <div class="literal"><span class="sl">But in the future, real-time data collection will enable insurance companies to charge pay-as-you-drive rates / depending on people's actual behavior on the road, / as opposed to generalized stereotypes of certain "at-risk" groups</span><span class="kr">그러나 미래에는 실시간 데이터 수집이 보험 회사로 하여금 주행한 만큼 내는 요율을 부과할 수 있게 할 것이다 / 도로에서의 사람들의 실제 행동에 따라 / 특정 '고위험' 집단에 대한 일반화된 고정관념이 아니라.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">enable A to V</span> <span class="ex">▶ enable insurance companies to charge ~</span></div>
+    <div class="gi"><span class="name">depending on / as opposed to (~와 대조적으로)</span> <span class="ex">▶ depending on ~ behavior, as opposed to ~ stereotypes</span> <span class="pt">★ pay-as-you-drive (주행 기반 요율)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">8</span><span class="etext">Bad or high-risk individual drivers will end up paying more for insurance, regardless of whether they are men or women, young or old.</span></div>
+   <div class="literal"><span class="sl">Bad or high-risk individual drivers will end up paying more for insurance, / regardless of whether they are men or women, young or old</span><span class="kr">나쁘거나 고위험인 개별 운전자는 결국 보험료를 더 많이 내게 될 것이다 / 그들이 남성이든 여성이든, 젊든 늙든 상관없이.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">end up + 동명사 (결국 ~하게 되다)</span> <span class="ex">▶ will end up paying more ~</span></div>
+    <div class="gi"><span class="name">regardless of whether A or B</span> <span class="ex">▶ regardless of whether they are men or women ~</span> <span class="pt">★ 집단이 아닌 개인 기준</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">9</span><span class="etext">The Big Brother connotations are threatening, but many people might agree to the real-time monitoring of their driving behavior if it means lower rates.</span></div>
+   <div class="literal"><span class="sl">The Big Brother connotations are threatening, / but many people might agree to the real-time monitoring of their driving behavior / if it means lower rates</span><span class="kr">'빅 브라더'(감시 사회)라는 함의는 위협적이지만 / 많은 사람들은 자신의 운전 행동에 대한 실시간 감시에 동의할 수도 있다 / 만약 그것이 더 낮은 요율을 의미한다면.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">대조 but / agree to + 명사</span> <span class="ex">▶ ~ are threatening, but ~ might agree to ~</span></div>
+    <div class="gi"><span class="name">if 조건절 / 동명사 monitoring</span> <span class="ex">▶ agree to the monitoring ~ if it means lower rates</span> <span class="pt">★ connotation (함의)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p9-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">insurance company</span><span class="pos">phr.</span><span class="mean">보험 회사</span><span class="deriv">insure(v.)</span></div>
+   <div class="vrow"><span class="w">be expected to</span><span class="pos">phr.</span><span class="mean">~하기를 기대받다</span><span class="deriv">expect(v.)</span></div>
+   <div class="vrow"><span class="w">err on the safe side</span><span class="pos">phr.</span><span class="mean">신중을 기하다</span><span class="deriv">err(v.)</span></div>
+   <div class="vrow"><span class="w">calculate</span><span class="pos">v.</span><span class="mean">계산하다</span><span class="deriv">calculation(n.)</span></div>
+   <div class="vrow"><span class="w">thoroughly</span><span class="pos">adv.</span><span class="mean">철저히</span><span class="deriv">thorough(adj.)</span></div>
+   <div class="vrow"><span class="w">pick and choose</span><span class="pos">phr.</span><span class="mean">신중히 골라내다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">insure</span><span class="pos">v.</span><span class="mean">보험에 들다, 보장하다</span><span class="deriv">insurance(n.)</span></div>
+   <div class="vrow"><span class="w">shield A from B</span><span class="pos">phr.</span><span class="mean">B로부터 A를 보호하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">disastrous</span><span class="pos">adj.</span><span class="mean">재앙적인</span><span class="deriv">disaster(n.)</span></div>
+   <div class="vrow"><span class="w">manufacturing</span><span class="pos">n.</span><span class="mean">제조업</span><span class="deriv">manufacture(v.)</span></div>
+   <div class="vrow"><span class="w">revolutionary</span><span class="pos">adj.</span><span class="mean">혁명적인</span><span class="deriv">revolution(n.)</span></div>
+   <div class="vrow"><span class="w">insurer</span><span class="pos">n.</span><span class="mean">보험사, 보험업자</span><span class="deriv">insure(v.)</span></div>
+   <div class="vrow"><span class="w">charge</span><span class="pos">v.</span><span class="mean">(요금을) 부과하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">premium</span><span class="pos">n.</span><span class="mean">보험료</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">high-risk category</span><span class="pos">phr.</span><span class="mean">고위험 범주</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">enthusiast</span><span class="pos">n.</span><span class="mean">애호가, 열성가</span><span class="deriv">enthusiasm(n.)</span></div>
+   <div class="vrow"><span class="w">classification</span><span class="pos">n.</span><span class="mean">분류</span><span class="deriv">classify(v.)</span></div>
+   <div class="vrow"><span class="w">result in</span><span class="pos">phr.</span><span class="mean">~을 초래하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">outright</span><span class="pos">adj.</span><span class="mean">노골적인, 완전한</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">discrimination</span><span class="pos">n.</span><span class="mean">차별</span><span class="deriv">discriminate(v.)</span></div>
+   <div class="vrow"><span class="w">disadvantaged</span><span class="pos">adj.</span><span class="mean">불리한, 취약한</span><span class="deriv">↔ advantaged</span></div>
+   <div class="vrow"><span class="w">real-time</span><span class="pos">adj.</span><span class="mean">실시간의</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">data collection</span><span class="pos">phr.</span><span class="mean">데이터 수집</span><span class="deriv">collect(v.)</span></div>
+   <div class="vrow"><span class="w">pay-as-you-drive</span><span class="pos">adj.</span><span class="mean">주행한 만큼 내는</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">depending on</span><span class="pos">phr.</span><span class="mean">~에 따라</span><span class="deriv">depend(v.)</span></div>
+   <div class="vrow"><span class="w">as opposed to</span><span class="pos">phr.</span><span class="mean">~와 대조적으로</span><span class="deriv">oppose(v.)</span></div>
+   <div class="vrow"><span class="w">generalized</span><span class="pos">adj.</span><span class="mean">일반화된</span><span class="deriv">generalize(v.)</span></div>
+   <div class="vrow"><span class="w">stereotype</span><span class="pos">n.</span><span class="mean">고정관념</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">end up -ing</span><span class="pos">phr.</span><span class="mean">결국 ~하게 되다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">regardless of</span><span class="pos">phr.</span><span class="mean">~에 상관없이</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">connotation</span><span class="pos">n.</span><span class="mean">함의, 내포된 의미</span><span class="deriv">connote(v.)</span></div>
+   <div class="vrow"><span class="w">monitoring</span><span class="pos">n.</span><span class="mean">감시, 관찰</span><span class="deriv">monitor(v.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p9-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">보험 회사는 안전한 쪽으로 신중하기를 기대받는다. 그들은 위험을 철저히 계산하며, 자신들이 보험을 들어 줄 고객을 신중하게 골라낸다. 그들이 지루한 이유는 경제에서 그들의 역할이 모든 사람과 모든 것을 재앙적 손실로부터 보호하는 것이기 때문이다. 제조업과 달리, 보험 산업에서는 진정으로 혁명적인 일이 결코 일어나지 않는다. 수 세기 동안 보험사들은 흡연자, 30세 미만의 남성 운전자, 익스트림 스포츠 애호가와 같은 '고위험 범주'에 속한 사람들에게 더 높은 보험료를 부과해 왔다. 이런 유형의 분류는 흔히 편향과 불리한 집단에 대한 노골적 차별을 초래한다. 그러나 미래에는 실시간 데이터 수집이 보험 회사로 하여금, 특정 '고위험' 집단에 대한 일반화된 고정관념이 아니라 도로에서의 사람들의 실제 행동에 따라 주행한 만큼 내는 요율을 부과할 수 있게 할 것이다. 나쁘거나 고위험인 개별 운전자는, 그들이 남성이든 여성이든 젊든 늙든 상관없이, 결국 보험료를 더 많이 내게 될 것이다. '빅 브라더'(감시 사회)라는 함의는 위협적이지만, 많은 사람들은 그것이 더 낮은 요율을 의미한다면 자신의 운전 행동에 대한 실시간 감시에 동의할 수도 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p9-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">집단 분류에 기반한 차별적 보험 요율에서 개인의 실제 행동에 기반한 실시간 요율로의 전환</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">전통적으로 보험사는 고위험 '범주'에 높은 보험료를 매겨 편향과 차별을 낳았다. 그러나 미래에는 실시간 데이터로 개인의 실제 운전 행동에 따라 요율을 부과하게 되어, 집단 고정관념 대신 개인 행동이 기준이 된다. 감시 우려에도 많은 사람은 낮은 요율을 위해 이를 받아들일 수 있다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">특성</div><div class="t">보험사는 보수적·위험 회피적.</div></div>
+   <div class="step"><div class="s">전통</div><div class="t">고위험 '범주'에 높은 보험료 부과.</div></div>
+   <div class="step"><div class="s">문제</div><div class="t">집단 분류 → 편향·노골적 차별.</div></div>
+   <div class="step"><div class="s">전환</div><div class="t">실시간 데이터 → 개인 행동 기반 요율 (감시 우려 vs 낮은 요율 수용).</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p9-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p9q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">① 보험 산업이 제조업보다 혁신적인 이유</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">② 실시간 감시 기술이 초래하는 사생활 침해</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q1',1)">③ 집단 분류 기반 차별적 요율에서 개인 행동 기반 실시간 요율로의 전환</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">④ 고위험 집단을 분류하는 통계 기법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">⑤ 보험료를 낮추기 위한 소비자 전략</button>
+   <div class="exp" id="p9q1-e"><b>정답 ③</b> — 과거의 집단 범주 기반 차별에서 미래의 개인 실제 행동 기반 실시간 요율로의 전환이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p9q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p9q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>Real-time data collection will enable insurers to charge rates depending on people's actual ______ on the road, as opposed to generalized stereotypes.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">① age</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q2',1)">② behavior</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">③ income</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">④ gender</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">⑤ location</button>
+   <div class="exp" id="p9q2-e"><b>정답 ②</b> — 집단 고정관념이 아니라 개인의 실제 운전 '행동(behavior)'에 따라 요율이 정해진다.</div>
+   <button class="reset" onclick="resetQuiz('p9q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p9q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>This type of classification frequently ①result ②in biases and outright discrimination ③against disadvantaged groups ④that are ⑤often overlooked.</div>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q3',1)">① result</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">② in</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">③ against</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">④ that are</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">⑤ often overlooked</button>
+   <div class="exp" id="p9q3-e"><b>정답 ①</b> — 주어의 핵심이 This type(단수)이므로 result가 아니라 results가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p9q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p9q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">① 보험사는 위험을 철저히 계산해 고객을 신중히 고른다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">② 전통적 고위험 범주 분류는 편향과 차별을 초래해 왔다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q4',1)">③ 미래의 실시간 요율은 개인 행동이 아니라 집단 고정관념에 기반한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">④ 미래에는 개인의 실제 운전 행동에 따라 요율이 정해질 것이다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">⑤ 많은 사람은 낮은 요율을 위해 실시간 감시를 받아들일 수도 있다</button>
+   <div class="exp" id="p9q4-e"><b>정답 ③</b> — 미래의 실시간 요율은 집단 고정관념이 아니라 개인의 실제 행동에 기반한다고 했으므로 반대로 진술되었다.</div>
+   <button class="reset" onclick="resetQuiz('p9q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Instead of relying on generalized (1)__________ of risk groups, future insurers will set rates based on each driver's actual (2)__________.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p9e1')">모범답안 보기</button>
+   <div class="model" id="p9e1"><span class="ml">모범답안:</span> (1) stereotypes &nbsp; (2) behavior</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 미래에 실시간 데이터 수집이 보험 요율을 어떻게 바꿀지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p9e2')">모범답안 보기</button>
+   <div class="model" id="p9e2"><span class="ml">모범답안:</span> In the future, real-time data collection will enable insurance companies to charge pay-as-you-drive rates depending on people's actual behavior on the road, as opposed to generalized stereotypes of certain at-risk groups.</div>
+  </div>
+ </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+<script>
+function showPassage(n){
+  var ps=document.getElementsByClassName('passage');
+  for(var i=0;i<ps.length;i++){ps[i].classList.remove('show');}
+  var p=document.getElementById('passage-'+n); if(p){p.classList.add('show');}
+  var navs=document.getElementsByClassName('nav-btn');
+  for(var j=0;j<navs.length;j++){navs[j].classList.remove('active');}
+  var nv=document.getElementById('nav-'+n); if(nv){nv.classList.add('active');}
+  if(n>0){showTab(n,1);}
+  window.scrollTo(0,0);
+}
+function showTab(p,t){
+  for(var i=1;i<=6;i++){
+    var pn=document.getElementById('p'+p+'-t'+i);
+    if(pn){pn.classList.remove('show');}
+  }
+  var cur=document.getElementById('p'+p+'-t'+t);
+  if(cur){cur.classList.add('show');}
+  var btns=document.querySelectorAll('#passage-'+p+' .tab-btn');
+  for(var k=0;k<btns.length;k++){
+    if(k===(t-1)){btns[k].classList.add('active');}else{btns[k].classList.remove('active');}
+  }
+}
+function pick(btn,qid,c){
+  var q=document.getElementById(qid);
+  if(q.getAttribute('data-done')==='1'){return;}
+  q.setAttribute('data-done','1');
+  var opts=q.getElementsByClassName('opt');
+  for(var i=0;i<opts.length;i++){opts[i].classList.add('locked');}
+  if(c===1){btn.classList.add('correct');}
+  else{
+    btn.classList.add('wrong');
+    for(var j=0;j<opts.length;j++){
+      if(opts[j].getAttribute('data-c')==='1'){opts[j].classList.add('correct');}
+    }
+  }
+  var e=document.getElementById(qid+'-e'); if(e){e.style.display='block';}
+}
+function resetQuiz(qid){
+  var q=document.getElementById(qid);
+  q.setAttribute('data-done','0');
+  var opts=q.getElementsByClassName('opt');
+  for(var i=0;i<opts.length;i++){opts[i].classList.remove('correct','wrong','locked');}
+  var e=document.getElementById(qid+'-e'); if(e){e.style.display='none';}
+}
+function toggleAns(id){
+  var el=document.getElementById(id);
+  if(!el){return;}
+  el.style.display=(el.style.display==='block')?'none':'block';
+}
+</script>
+</body>
+</html>
